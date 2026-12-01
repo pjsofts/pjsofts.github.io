@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Mark from '../components/Mark.astro';
+import EmailSignup from '../components/EmailSignup.astro';
 import { SITE } from '../data/site';
 import { COURSE } from '../data/course-resources';
 import { WEEKS } from '../data/weeks';
@@ -19,7 +20,14 @@ const courseSchema = {
   inLanguage: 'en',
   educationalLevel: 'Intermediate',
   coursePrerequisites: 'Working knowledge of Python or TypeScript and experience calling an HTTP API.',
-  offers: { '@type': 'Offer', category: 'Paid', url: `${SITE.url}/#mentorship` },
+  offers: {
+    '@type': 'Offer',
+    category: 'Paid',
+    price: SITE.cohort.price,
+    priceCurrency: SITE.cohort.currency,
+    availability: 'https://schema.org/InStock',
+    url: `${SITE.url}/#mentorship`,
+  },
   teaches: [
     'Agent loops and tool calling',
     'Evals and golden datasets',
@@ -61,6 +69,10 @@ const faqs = [
   {
     q: 'Is this cohort-based or self-paced?',
     a: 'Start on your own with the free Python lab, workflow replay, and public course materials. The 12-week mentorship adds live sessions, feedback, and a group for the full build.',
+  },
+  {
+    q: 'How much does the mentorship cost, and when does it start?',
+    a: `${SITE.cohort.priceLabel} for the full ${SITE.cohort.weeks} weeks. A new online cohort starts on ${SITE.cohort.starts}, so you never wait more than a few weeks to join.`,
   },
 ];
 
@@ -452,10 +464,12 @@ const marquee = [
     <div class="wrap ctr">
       <h2 class="display-2">Build the full agent with a mentor</h2>
       <p>The 12-week online cohort adds live sessions, code review and feedback. Plan for about six hours a week in Python or TypeScript.</p>
+      <p class="price"><b>{SITE.cohort.priceLabel}</b> for all {SITE.cohort.weeks} weeks · new cohort starts {SITE.cohort.starts}</p>
       <a class="b b-primary" href={SITE.cta.href} target="_blank" rel="noopener">
-        Ask about the next cohort →
+        Reserve a seat in the next cohort →
       </a>
-      <p class="fine">For dates, language, and pricing, message me or <a href={`mailto:${SITE.instructor.email}`}>send an email</a>.</p>
+      <p class="fine">Questions first? Message me or <a href={`mailto:${SITE.instructor.email}`}>send an email</a>.</p>
+      <EmailSignup source="home" tone="dark" />
     </div>
   </section>
 </BaseLayout>
@@ -764,6 +778,8 @@ const marquee = [
 
   /* ---------------- final ---------------- */
   .final { text-align: center; }
+  .final .price { font-size: 1.15rem; margin-top: -1rem; }
+  .final .price b { font-size: 1.6rem; color: var(--gold); }
   .final p { max-width: 54ch; margin: 1.2rem auto 2rem; font-size: 1.06rem; }
   .final .fine {
     font-family: var(--mono);

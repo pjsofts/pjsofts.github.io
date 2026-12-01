@@ -24,7 +24,7 @@ const schema = {
   provider: { '@id': `${SITE.url}/#org` },
   instructor: { '@id': `${SITE.url}/#instructor` },
   inLanguage: 'en',
-  offers: { '@type': 'Offer', category: 'Paid', url: SITE.cta.href },
+  offers: { '@type': 'Offer', category: 'Paid', price: SITE.cohort.price, priceCurrency: SITE.cohort.currency, url: `${SITE.url}/#mentorship` },
   hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT6H' },
   isPartOf: { '@type': 'Course', name: 'AI Engineering — 12-Week Mentorship', url: SITE.url },
   teaches: week.topics,
@@ -116,7 +116,7 @@ const breadcrumb = {
           )}
           <div class="side-box cta-box">
             <h3>Join the mentorship</h3>
-            <p>Build this — and eleven other weeks — with direct review and unblocking.</p>
+            <p>Build this — and eleven other weeks — with direct review and unblocking. {SITE.cohort.priceLabel} for all {SITE.cohort.weeks} weeks; a new cohort starts {SITE.cohort.starts}.</p>
             <a class="btn btn-primary full" href="/#mentorship">See how it works →</a>
           </div>
         </aside>

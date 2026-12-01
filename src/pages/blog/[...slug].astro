@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../data/site';
+import EmailSignup from '../../components/EmailSignup.astro';
 import { COURSE } from '../../data/course-resources';
 import { getCollection, render } from 'astro:content';
 
@@ -133,6 +134,7 @@ const breadcrumb = {
         </div>
       </section>
     )}
+    <div class="wrap"><EmailSignup source="blog" heading="Get new articles and the next cohort date" /></div>
   </article>
 </BaseLayout>
 

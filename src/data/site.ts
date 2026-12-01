@@ -23,6 +23,24 @@ export const SITE = {
     handle: '@pjmentoring',
     href: 'https://t.me/pjmentoring',
   },
+  /** The paid 12-week mentorship cohort. A new cohort starts on the 1st of every month. */
+  cohort: {
+    price: 100,
+    currency: 'USD',
+    priceLabel: '$100',
+    weeks: 12,
+    starts: 'the 1st of every month',
+  },
+  /**
+   * Email signup. Static site, so the form posts straight to the mailing-list provider.
+   * Set `action` to the provider's form URL to switch the form on; while it is empty no form renders.
+   *   Buttondown: https://buttondown.com/api/emails/embed-subscribe/<username>   field: 'email'
+   *   Kit:        https://app.kit.com/forms/<form-id>/subscriptions             field: 'email_address'
+   */
+  newsletter: {
+    action: '',
+    field: 'email',
+  },
   // Contact for the live mentorship.
   cta: {
     label: 'Message me on LinkedIn',

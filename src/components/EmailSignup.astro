@@ -1,0 +1,50 @@
+---
+/**
+ * Email signup that posts straight to the mailing-list provider set in SITE.newsletter.
+ * Renders nothing until SITE.newsletter.action is set, so the site never shows a dead form.
+ */
+import { SITE } from '../data/site';
+
+interface Props {
+  heading?: string;
+  blurb?: string;
+  /** Tag sent with the signup where the provider supports it, to see which page converts. */
+  source?: string;
+  tone?: 'light' | 'dark';
+}
+
+const {
+  heading = 'Get the next cohort date and new lessons',
+  blurb = `One short email when a cohort opens (${SITE.cohort.starts}) and when a new lesson or lab goes up. No spam; unsubscribe any time.`,
+  source = 'site',
+  tone = 'light',
+} = Astro.props;
+const { action, field } = SITE.newsletter;
+const id = `signup-${source}`;
+---
+
+{action && (
+  <form class={`signup signup-${tone}`} action={action} method="post" target="_blank" aria-labelledby={`${id}-h`}>
+    <p class="signup-h" id={`${id}-h`}>{heading}</p>
+    <p class="signup-blurb">{blurb}</p>
+    <div class="signup-row">
+      <label class="sr" for={id}>Email address</label>
+      <input id={id} type="email" name={field} required autocomplete="email" placeholder="you@example.com" />
+      <input type="hidden" name="tag" value={source} />
+      <button type="submit" class="b b-primary">Subscribe</button>
+    </div>
+  </form>
+)}
+
+<style>
+  .signup { max-width: 34rem; margin: 2.5rem auto 0; text-align: left; }
+  .signup-h { font-weight: 600; font-size: 1.05rem; margin: 0 0 .3rem; }
+  .signup-blurb { font-size: .92rem; opacity: .85; margin: 0 0 .9rem; }
+  .signup-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .signup-row input[type='email'] {
+    flex: 1 1 16rem; min-width: 0; padding: .7rem .9rem; font: inherit;
+    border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit;
+  }
+  .signup-dark .signup-row input[type='email'] { border-color: rgba(255, 255, 255, .45); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
