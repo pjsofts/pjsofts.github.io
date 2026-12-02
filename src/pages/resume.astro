@@ -5,91 +5,68 @@ import { SITE } from '../data/site';
 const experience = [
   {
     company: 'Agentonic',
-    place: 'Remote',
-    role: 'AI Engineer',
-    dates: 'Jan 2026 – Present',
-    note: 'AI agents and applied ML products, working remotely from Yerevan with a US-based team',
+    place: 'Remote (Yerevan)',
+    role: 'Senior AI Engineer',
+    dates: 'Jan 2025 – Nov 2026',
+    note: 'Voice AI agent platform answering the phones for 10+ stores',
     points: [
-      'Build AI agents for clients, including a voice agent product.',
-      'Serve as industry advisor and capstone coach for a sleep-tracking app developed with UC Irvine students.',
-      'Develop an AI-powered tax preparation application.',
-      'Build an application for labeling X-ray and dental images, and for training and running inference on machine learning models.',
+      'Designed, built and maintained the Python / FastAPI backend of the voice AI agent platform, with real-time LLM conversation pipelines and fallbacks so a tenant outage never drops a call.',
+      'Shipped the voice agent for a 3-branch pet-grooming chain: 1,416 calls in August 2026; the agent booked 144 appointments end to end, 30% of new-booking calls.',
+      'Created the evals and observability that gate its releases: 83 regression, capability and adversarial probes plus simulated-caller scenarios, scored by 20 rule-based validators and an LLM judge; production calls traced in Langfuse, with Grafana dashboards.',
+      'Integrated 3+ LLM providers (OpenAI, Anthropic, AWS Bedrock) behind one interface with automatic failover, and built MCP integrations for agent tools.',
+      'Built RAG systems combining vector databases and graph-backed retrieval, and OCR / document-parsing services (PyTorch, OpenCV, PaddleOCR) for financial and identity documents.',
     ],
   },
   {
     company: 'Prima Luxury',
-    place: 'Remote',
-    role: 'Full Stack Developer, Engineering Team Lead',
-    dates: 'Jan 2024 – Jan 2026',
-    note: 'AI-driven CRM for the real estate industry in Dubai',
+    place: 'Remote (Dubai, UAE)',
+    role: 'Senior Software Engineer & Engineering Team Lead',
+    dates: 'Mar 2023 – Jan 2025',
+    note: "AI-driven CRM for a brokerage with about 2% of Dubai's real-estate market",
     points: [
-      'Led a cross-functional team of 10, including designers, developers and product managers.',
-      'Built the frontend using React, Redux Toolkit, TypeScript and Tailwind CSS.',
-      'Developed backend microservices with Golang and Nest.js, backed by PostgreSQL, Redis and Prisma ORM.',
-      'Built public-facing websites with Next.js.',
-    ],
-  },
-  {
-    company: 'Amanj Academy',
-    place: 'Tehran',
-    role: 'Frontend Programming Coach',
-    dates: 'Oct 2022 – Present',
-    note: 'Course design and mentoring',
-    points: [
-      'Designed a Full Stack JavaScript course and mentored hundreds of students.',
-      'Taught JavaScript, React, Next.js, Tailwind and TypeScript.',
-      'Taught Linux, DevOps, CI/CD and Kubernetes.',
-      'Taught Python, Flask, Django, FastAPI, machine learning and PostgreSQL.',
-    ],
-  },
-  {
-    company: 'Kian Digital',
-    place: 'Tehran',
-    role: 'Full Stack Developer',
-    dates: 'Feb 2022 – Jan 2024',
-    note: 'Fintech platform',
-    points: [
-      'Built a push notification system delivering one million notifications daily.',
-      'Developed the backend with Golang, Node.js, NestJS and PostgreSQL; frontend with Next.js and React.',
-      'Implemented unit and end-to-end testing with Jest.',
-      'Managed deployments using GitLab CI/CD pipelines, Docker, Helm and Kubernetes.',
+      'Led a cross-functional team of 10, running code reviews and technical design reviews.',
+      'Owned the architecture of the CRM, built from independently deployed microservices.',
+      'Engineered event-driven services with Kafka and gRPC between TypeScript / Node.js (NestJS) and Go services, on PostgreSQL, Redis and Elasticsearch.',
+      'Built the frontend in React, Redux Toolkit, TypeScript and Tailwind, and public marketing sites in Next.js.',
+      'Deployed with Docker, Kubernetes (Helm) on AWS EKS and GitLab CI/CD; added Vitest and Playwright test coverage.',
     ],
   },
   {
     company: 'Snapp',
     place: 'Tehran',
-    role: 'Full Stack Developer',
-    dates: 'Feb 2020 – Jan 2022',
+    role: 'Backend Engineer',
+    dates: 'Jun 2021 – Feb 2023',
     note: 'Ride-hailing platform with 40M users and 3M daily rides',
     points: [
-      'Rebuilt the Corporate Panel (used by companies to book rides for employees) from scratch using React and MobX.',
-      'Configured Nginx to route traffic between the legacy and new panel during a large-scale migration.',
-      'As part of the retention team, built dashboard APIs and backend microservices using Golang, gRPC, NATS and PostgreSQL.',
-      'Deployed services on OpenShift Kubernetes and managed CI/CD with GitLab.',
+      'Developed backend microservices and the Dashboard API in Go, gRPC, NATS and PostgreSQL, focused on concurrency and throughput under high load.',
+      'Rebuilt the Corporate Panel and ran a large-scale migration via Nginx routing between legacy and new systems without interrupting service.',
+      'Deployed services on Kubernetes (OpenShift) with GitLab CI/CD.',
+      'Snapp Hackathon winner: Best Feature Award (Suggested Destination).',
     ],
   },
   {
     company: 'ZarinPal',
     place: 'Tehran',
-    role: 'Full Stack Developer',
-    dates: 'Sep 2019 – Jan 2020',
-    note: 'Large-scale internet payment gateway',
+    role: 'Backend Developer & Team Lead',
+    dates: 'Sep 2019 – May 2021',
+    note: 'Internet payment gateway',
     points: [
-      'Led the team building a blockchain payment gateway using Golang, Node.js, PostgreSQL, Socket.io, Next.js, React, MobX and TypeScript.',
-      'Implemented backend testing with node-tap and frontend testing with Jest.',
-      'Maintained merchant-facing API documentation using Swagger.',
+      'Led the team building a blockchain payment gateway, with backend services in Go and Node.js on PostgreSQL.',
+      'Delivered real-time transaction updates over WebSockets; designed transaction data models for financial integrity and security.',
+      'Owned API documentation (Swagger) and merchant integrations; drove automated testing (node-tap, Jest).',
     ],
   },
   {
     company: 'ParsTasmim — MTN Irancell',
     place: 'Tehran',
-    role: 'Full Stack Developer',
+    role: 'Python Developer & Technical Lead',
     dates: 'Dec 2015 – Aug 2019',
     note: 'Telecom e-commerce and retail systems',
     points: [
-      "Contributed to the solution design and development of an online shop for SIM cards, top-ups and bolt-ons, which became MTN Irancell's leading sales channel, using Python, Flask, PostgreSQL and Celery.",
-      'Served as technical lead and solution architect for Digital POS, a central system now used in 10,000 Irancell stores nationwide, built with Node.js, React, PostgreSQL and MongoDB.',
-      'Partnered with finance and fraud detection teams to design transaction data models and build financial reports for revenue assurance.',
+      "Built MTN Irancell's online shop with Python, Flask, PostgreSQL and Celery; it became the leading sales channel and was reused in other MTN countries.",
+      'Technical lead and solution architect for Digital POS, the central system used across 10,000 Irancell shops (Node.js, React, PostgreSQL, MongoDB).',
+      'Hardened Digital POS security (OWASP testing; XSS, CSRF, injection and DDoS protection): it blocked 99% of attacks in security tests.',
+      'Designed transaction data models with the finance and fraud-detection teams and produced revenue-assurance reporting.',
     ],
   },
 ];
@@ -115,10 +92,9 @@ const schema = {
   jobTitle: 'AI Engineer & Engineering Team Lead',
   email: `mailto:${SITE.instructor.email}`,
   description:
-    'AI Engineer and Engineering Team Lead with 10 years of experience building scalable web platforms, fintech systems and distributed microservices.',
+    'Senior AI Engineer and engineering team lead with 10+ years shipping production systems: LLM agents, evals, fintech and distributed microservices.',
   knowsAbout: ['AI Agents', 'Python', 'TypeScript', 'Node.js', 'React', 'Golang', 'Kubernetes', 'PostgreSQL', 'Machine Learning'],
   alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Tehran University' },
     { '@type': 'CollegeOrUniversity', name: 'Iran University of Science and Technology' },
   ],
 };
@@ -127,7 +103,7 @@ const schema = {
 <BaseLayout
   theme="paper"
   title="Pouria Jahandideh — AI Engineer & Engineering Team Lead | Résumé"
-  description="AI Engineer and Engineering Team Lead with 10 years building scalable web platforms, fintech systems and distributed microservices. Instructor of the 12-week AI Engineering mentorship."
+  description="Senior AI Engineer and engineering team lead with 10+ years shipping production systems, from LLM agents and evals to fintech and distributed microservices. Instructor of the 12-week AI Engineering mentorship."
   canonical="/resume"
   schema={[schema]}
 >
@@ -155,12 +131,13 @@ const schema = {
         <div class="main-col">
           <h2>Professional summary</h2>
           <p class="summary">
-            Engineering Team Lead and Full Stack Developer with <b>10 years of experience</b>{' '}
-            building scalable web platforms, fintech systems and distributed microservices.
-            Proven track record leading cross-functional teams of designers, developers and
-            product managers, with deep expertise across Python, Node.js, React/Next.js,
-            PostgreSQL, Docker, Kubernetes and CI/CD pipelines. Currently building AI agents
-            and applied ML products.
+            Senior engineer with <b>10+ years</b> shipping production systems, most recently
+            building LLM agents in production. At Agentonic I owned AI voice agents end to end:
+            agent loops with tool use, RAG over vector and graph databases, MCP integrations,
+            multi-provider model routing with fallbacks, and evaluation harnesses that gate
+            releases. Before that I led a team of 10 on an AI-driven CRM, built Go microservices
+            for a 40M-user ride-hailing platform, and led a payment-gateway team. Full-stack in
+            TypeScript, React and Node.js plus Python and Go.
           </p>
 
           <h2>Experience</h2>
@@ -203,11 +180,6 @@ const schema = {
           <div class="side-box">
             <h3>Education</h3>
             <div class="edu">
-              <b>M.A. Business Administration (MBA)</b>
-              <span>Tehran University</span>
-              <span class="d">Apr 2024 – Jun 2025</span>
-            </div>
-            <div class="edu">
               <b>B.S. Software Engineering</b>
               <span>Iran University of Science and Technology</span>
               <span class="d">Sep 2009 – Aug 2014</span>
@@ -226,7 +198,7 @@ const schema = {
           <div class="side-box">
             <h3>Languages</h3>
             <ul class="awards">
-              <li>English — Advanced</li>
+              <li>English — Professional (fluent)</li>
               <li>Persian — Native</li>
               <li>French — Beginner</li>
             </ul>
