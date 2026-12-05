@@ -1,6 +1,9 @@
 ---
 title: "Durable execution: how an agent survives its own crash"
 description: "Your agent is a for-loop holding all its state in a local variable. Kill the process at tool call six and the run is gone — or worse, the retry re-sends the email. Workflows, steps, and replay: the pattern behind DBOS, Temporal, Restate and the rest."
+seoTitle: "Durable Execution for AI Agents: Surviving Crashes"
+seoDescription: "Kill an agent at tool call six and the run is lost, or the retry re-sends the email. Workflows, steps and replay: the pattern behind Temporal and DBOS."
+week: 4
 pubDate: 2026-08-24
 tags: ["Durable Execution", "Agents", "DBOS", "Temporal", "TypeScript", "Production"]
 readingTime: 12

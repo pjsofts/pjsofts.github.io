@@ -603,7 +603,10 @@ const landing = `/webinar/${WEBINAR.slug}`;
 const title = `${WEBINAR.title} — Slides | ${SITE.name}`;
 const description = `The slide deck for the free ${WEBINAR.title} webinar by ${SITE.instructor.name}: agent fundamentals, workflows, single-agent and multi-agent patterns, and evaluation.`;
 const canonical = new URL(`${landing}/slides`, Astro.site);
-const ogImage = new URL('/og-default.png', Astro.site);
+// GitHub Pages answers the deck URL with a redirect unless it ends in a slash,
+// and a canonical has to be the address that answers 200.
+canonical.pathname += '/';
+const ogImage = new URL('/og/webinar--' + WEBINAR.slug + '.png', Astro.site);
 ---
 
 <!doctype html>
@@ -614,6 +617,7 @@ const ogImage = new URL('/og-default.png', Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, follow" />
     <meta name="author" content={SITE.instructor.name} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

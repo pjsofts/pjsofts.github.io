@@ -1,6 +1,9 @@
 ---
 title: "Most AI agent failures aren't model failures — they're tool design failures"
 description: "Better models won't fix badly designed tools. Task-oriented tools over raw APIs, fewer tools over more, designing for the model rather than the human, high-signal returns, and evaluating the tool interface itself."
+seoTitle: "Designing Tools for AI Agents: Why Agents Fail"
+seoDescription: "Most agent failures are tool design failures. Task-oriented tools, fewer tools, model-first interfaces, high-signal returns and how to evaluate tools."
+week: 6
 pubDate: 2026-07-15
 tags: ["Agents", "Tool Design", "Evals", "LLM"]
 readingTime: 7

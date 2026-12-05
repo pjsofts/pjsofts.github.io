@@ -1,6 +1,9 @@
 ---
 title: "What a $500K–$850K evals role actually asks for"
 description: "Anthropic is hiring a Research Engineer for Model Evaluations at $500K–$850K. The qualifications aren't exotic — they're the fundamentals of eval engineering, done at scale. Here's the exact list, decoded, and how to build toward every line of it."
+seoTitle: "What a $500K–$850K AI Evals Engineer Role Requires"
+seoDescription: "Anthropic's $500K–$850K Model Evaluations role, decoded: the qualifications are eval engineering fundamentals at scale. How to build toward each one."
+week: 11
 pubDate: 2026-07-29
 tags: ["Evals", "Careers", "AI Engineering", "Anthropic", "Research Engineering"]
 readingTime: 8

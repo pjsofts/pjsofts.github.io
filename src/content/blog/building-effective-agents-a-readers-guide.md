@@ -1,6 +1,9 @@
 ---
 title: "Building effective agents: the five workflows, one agent, and the advice most teams skip"
 description: "A reader's guide to Anthropic's 'Building Effective Agents': the workflow-vs-agent split, the augmented LLM, the five workflow patterns with code, when a real agent is worth what it costs, and why the appendix on tool design is the most useful part."
+seoTitle: "Building Effective Agents: A Reader's Guide"
+seoDescription: "Anthropic's Building Effective Agents, explained: workflows vs. agents, the five workflow patterns with code, and the tool design advice most teams skip."
+week: 2
 pubDate: 2026-10-11
 tags: ["Agents", "Workflows", "Tool Design", "Fundamentals", "Anthropic"]
 readingTime: 11

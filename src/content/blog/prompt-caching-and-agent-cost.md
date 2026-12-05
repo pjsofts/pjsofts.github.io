@@ -1,6 +1,9 @@
 ---
 title: "Prompt caching and what an AI agent actually costs"
 description: "Your agent resends the entire conversation on every single turn, so cost grows quadratically with steps. Prompt caching fixes most of it — but only if your prefix is stable. Here are the four rules, the mistake that silently triples your bill, and why caching and context trimming pull against each other."
+seoTitle: "Prompt Caching and the Real Cost of an AI Agent"
+seoDescription: "Agent cost grows quadratically with steps. Four prompt caching rules, the mistake that triples your bill, and why caching and context trimming conflict."
+week: 7
 pubDate: 2026-07-21
 tags: ["Agents", "Cost", "Prompt Caching", "Context Engineering", "Production"]
 readingTime: 9

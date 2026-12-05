@@ -8,8 +8,11 @@ import { SITE } from '../../data/site';
 import { DE, DE_WEEKS, PHASES, DICTIONARY, DE_FAQ } from '../../data/design-engineer';
 
 const title = 'Design Engineer Course: From UI/UX Designer to Design Engineer in 10 Weeks';
+const seoTitle = 'Design Engineer Course for UI/UX Designers (10 Weeks)';
+const metaDescription =
+  'A 10-week course for UI/UX designers becoming design engineers: HTML, CSS, tokens, React, TypeScript, Tailwind, motion and accessibility. Ship 3 projects.';
 const canonical = DE.url;
-const ogImage = new URL('/og-default.png', SITE.url).toString();
+const ogImage = new URL('/og/design-engineer.png', SITE.url).toString();
 const phases = Object.entries(PHASES) as [keyof typeof PHASES, (typeof PHASES)[keyof typeof PHASES]][];
 
 const schema = [
@@ -49,8 +52,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={DE.description} />
+    <title>{seoTitle}</title>
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     <meta name="author" content={SITE.instructor.name} />
     <meta property="og:type" content="website" />

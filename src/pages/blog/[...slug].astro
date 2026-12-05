@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../data/site';
 import EmailSignup from '../../components/EmailSignup.astro';
 import { COURSE } from '../../data/course-resources';
+import { WEEKS, weekLabel } from '../../data/weeks';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -16,7 +17,22 @@ const { Content, headings } = await render(post);
 const all = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
-const related = all.filter((p) => p.id !== post.id).slice(0, 3);
+// Related posts by topic, not recency: shared tags, plus a bonus for the same
+// curriculum week. Ranking by date alone left older articles with no inbound links.
+const norm = (t: string) => t.toLowerCase();
+const myTags = new Set(post.data.tags.map(norm));
+const related = all
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({
+    p,
+    score:
+      p.data.tags.filter((t) => myTags.has(norm(t))).length +
+      (post.data.week && p.data.week === post.data.week ? 2 : 0),
+  }))
+  .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map(({ p }) => p);
+const week = post.data.week ? WEEKS.find((w) => w.n === post.data.week) : undefined;
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -50,7 +66,8 @@ const breadcrumb = {
 <BaseLayout
   theme="paper"
   title={post.data.title}
-  description={post.data.description}
+  seoTitle={post.data.seoTitle}
+  description={post.data.seoDescription ?? post.data.description}
   canonical={`/blog/${post.id}`}
   ogType="article"
   publishedTime={post.data.pubDate.toISOString()}
@@ -109,11 +126,23 @@ const breadcrumb = {
         </div>
 
         <div class="post-cta">
-          <h3>Build and test your first tool call</h3>
-          <p>Run a free Python lab, fix a failing check, and see where it fits in the 12-week curriculum.</p>
+          {week ? (
+            <>
+              <h3>Build this in {weekLabel(week)}: {week.title}</h3>
+              <p>
+                This article is part of <a href={`/curriculum/${week.slug}/`}>{weekLabel(week)} of the AI engineering course: {week.title}</a>,
+                where you build it yourself. Not ready for that? Start with the free Python lab.
+              </p>
+            </>
+          ) : (
+            <>
+              <h3>Build and test your first tool call</h3>
+              <p>Run a free Python lab, fix a failing check, and see where it fits in the 12-week curriculum.</p>
+            </>
+          )}
           <div class="pc-btns">
-            <a class="btn btn-primary" href={COURSE.lab}>Start the free lab →</a>
-            <a class="btn btn-ghost" href="/curriculum">See the curriculum</a>
+            <a class="btn btn-primary" href={COURSE.lab}>Free Python lab: build your first tool call →</a>
+            <a class="btn btn-ghost" href="/curriculum/">The 12-week AI engineering curriculum</a>
           </div>
         </div>
       </div>

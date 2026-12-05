@@ -6,6 +6,12 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** Shorter <title> for search results (~60 characters). The h1 keeps `title`. */
+    seoTitle: z.string().optional(),
+    /** Meta description (~155 characters). The lede on the page keeps `description`. */
+    seoDescription: z.string().optional(),
+    /** The curriculum week this article belongs to; links the two both ways. */
+    week: z.number().int().min(1).max(12).optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),

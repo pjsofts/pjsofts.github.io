@@ -104,14 +104,24 @@ const courseSchema = {
   '@type': 'Course',
   name: `${GROUP.title} — ${GROUP.weeks}-week job search support group`,
   description: `A ${GROUP.weeks}-week live job search group: ${GROUP.perWeek} applications a week, a report every Monday, and interview prep together.`,
-  provider: { '@type': 'Person', name: SITE.instructor.name, url: SITE.url },
+  provider: { '@id': `${SITE.url}/#org` },
   url: `${SITE.url}/${GROUP.slug}/`,
+  inLanguage: 'en',
+  // No offers block: the page states no price. Add one here once it does.
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    courseMode: 'Online',
+    courseWorkload: `PT${hours * GROUP.weeks}H`,
+    courseSchedule: { '@type': 'Schedule', repeatFrequency: 'Weekly', repeatCount: GROUP.weeks, byDay: `https://schema.org/${GROUP.day}`, duration: `PT${hours}H` },
+    instructor: { '@id': `${SITE.url}/#instructor` },
+  },
 };
 ---
 
 <BaseLayout
   title={`${GROUP.title} — ${GROUP.weeks}-Week Job Search Support Group`}
-  description={`A ${GROUP.weeks}-week live job search support group with ${SITE.instructor.name}: ${GROUP.perWeek} applications a week, report every Monday, and prepare for interviews together. ${schedule}.`}
+  seoTitle={`Job Search Support Group, ${GROUP.weeks} Weeks`}
+  description={`A ${GROUP.weeks}-week live job search group with ${SITE.instructor.name}: ${GROUP.perWeek} applications a week, a Monday report, and interview prep. ${schedule}.`}
   canonical={`/${GROUP.slug}`}
   theme="paper"
   schema={[courseSchema]}

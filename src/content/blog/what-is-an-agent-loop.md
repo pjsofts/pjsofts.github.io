@@ -1,6 +1,9 @@
 ---
 title: "What is an agent loop, really? (It's about 40 lines of code)"
 description: "Agent frameworks make the loop look complicated. It isn't. Here is the whole thing in Python and TypeScript — the exchange, the stop rule, the step limit, and why writing it yourself changes how you debug everything else."
+seoTitle: "What Is an Agent Loop? About 40 Lines of Code"
+seoDescription: "The whole agent loop in Python and TypeScript: the exchange, the stop rule and the step limit, and why writing it yourself changes how you debug."
+week: 1
 pubDate: 2026-07-10
 tags: ["Agents", "Agent Loop", "Python", "TypeScript", "Fundamentals"]
 readingTime: 8

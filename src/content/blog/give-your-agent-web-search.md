@@ -1,6 +1,9 @@
 ---
 title: "How to give your agent web search (without building a scraper)"
 description: "A model's knowledge stops at its training cutoff — web search closes the gap. The two ways to wire it up through a gateway: provider-agnostic search tools that work with any model, and native tools from Anthropic, OpenAI, Google and xAI. Code, citations, cost, and how to choose."
+seoTitle: "How to Give Your AI Agent Web Search"
+seoDescription: "Two ways to add web search to an agent: provider-agnostic search tools that work with any model, or native tools from Anthropic, OpenAI, Google and xAI."
+week: 8
 pubDate: 2026-07-26
 tags: ["Agents", "Web Search", "RAG", "Tools", "Vercel AI SDK"]
 readingTime: 9

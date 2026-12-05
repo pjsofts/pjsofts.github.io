@@ -1,6 +1,9 @@
 ---
 title: "Claude Code vs. Grok Build vs. DeepSeek Harness: the third data point"
 description: "We read a third production coding agent at the source level — DeepSeek Harness, a 219-package plugin system with no terminal UI, event-sourced sessions, and a fail-closed sandbox. Three teams, three architectures — and where all three agree, you're looking at load-bearing engineering."
+seoTitle: "Claude Code vs. Grok Build vs. DeepSeek Harness"
+seoDescription: "A third coding agent read at the source level: DeepSeek Harness's plugins, event-sourced sessions and fail-closed sandbox, and what all three agents agree on."
+week: 3
 pubDate: 2026-08-18
 tags: ["Claude Code", "Grok", "DeepSeek", "Agents", "Architecture", "TypeScript", "Rust"]
 readingTime: 15

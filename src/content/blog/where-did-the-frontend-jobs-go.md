@@ -1,6 +1,8 @@
 ---
 title: "Where did the frontend jobs go? A year of Jobinja listings, measured"
 description: "Frontend postings on Jobinja fell 30% in one year — three times faster than their category and seven times faster than the market — while AI postings grew 41%. Here's the data, the method, and the caveats."
+seoTitle: "Where Did the Frontend Jobs Go? Jobinja Data"
+seoDescription: "Frontend postings on Jobinja fell 30% in a year, faster than their category and the market, while AI postings grew 41%. The data, method and caveats."
 pubDate: 2026-08-16
 tags: ["Job market", "Frontend", "Data analysis", "Iran tech"]
 readingTime: 6

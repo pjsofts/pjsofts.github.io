@@ -1,6 +1,9 @@
 ---
 title: "Context management: keeping an agent sharp over a long session"
 description: "A finite context window is the one resource every long-running agent runs out of. The four moves that keep it from degrading — write, select, compress, isolate — and how to know which one a symptom is asking for."
+seoTitle: "Context Management for Long-Running AI Agents"
+seoDescription: "Every long-running agent runs out of context. The four moves that keep it sharp (write, select, compress, isolate) and how to tell which one you need."
+week: 9
 pubDate: 2026-07-27
 tags: ["Context Management", "Agents", "Memory", "Sub-agents", "Tokens"]
 readingTime: 9

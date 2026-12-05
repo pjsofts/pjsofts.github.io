@@ -1,6 +1,9 @@
 ---
 title: "The OpenAI Agents SDK: what it actually does for you"
 description: "You can write the agent loop yourself in forty lines. So what does OpenAI's Agents SDK buy you? A clear-eyed tour of agents, tools, handoffs, guardrails, sessions, and tracing — and exactly which hand-rolled problem each one replaces."
+seoTitle: "OpenAI Agents SDK Explained: What It Does for You"
+seoDescription: "A clear tour of the OpenAI Agents SDK: agents, tools, handoffs, guardrails, sessions and tracing, and which hand-written problem each one replaces."
+week: 12
 pubDate: 2026-07-29
 tags: ["OpenAI", "Agents SDK", "Agents", "Tools", "Orchestration"]
 readingTime: 9

@@ -12,8 +12,10 @@ export interface Week {
   subtitle: string;
   hours: string;
   ship: string;
-  /** Short blurb for cards + meta description. */
+  /** Short blurb for cards; also the meta description unless `metaDescription` is set. */
   summary: string;
+  /** Meta description for search results, at most ~155 characters. */
+  metaDescription?: string;
   /** Long-form intro shown on the week page. */
   intro: string[];
   topics: string[];
@@ -26,6 +28,8 @@ export interface Week {
 export const WEEKS: Week[] = [
   {
     n: 1,
+    metaDescription:
+      'Week 1 of the AI engineering course: build a general-purpose agent from scratch, from one tool call to evals, tools, context and human approval.',
     slug: 'week-1-your-first-agent',
     part: 'Foundations',
     title: 'Your First Agent',
@@ -60,6 +64,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 2,
+    metaDescription:
+      'Week 2: agent workflow patterns that run in your browser: prompt chaining, routing, ReAct, plan-and-execute, reflection, CodeAct and multi-agent setups.',
     slug: 'week-2-agent-workflows',
     part: 'Foundations',
     title: 'Agent Workflows',
@@ -92,6 +98,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 3,
+    metaDescription:
+      'Week 3: harness engineering for production agents: durable execution, a sandbox for model-written code, memory, routing and human approval.',
     slug: 'week-3-harness-engineering',
     part: 'Foundations',
     title: 'Harness Engineering',
@@ -125,6 +133,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 4,
+    metaDescription:
+      'Week 4: build a background agent in six steps of Python on Inngest. It starts on events, survives crashes, waits, and asks before risky actions.',
     slug: 'week-4-background-agents',
     part: 'Foundations',
     title: 'Background Agents',
@@ -159,6 +169,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 5,
+    metaDescription:
+      'Week 5: put real evals around a diagram agent, then improve it measurably with context engineering, better tools, RAG and a data flywheel.',
     slug: 'week-5-evals-and-discipline',
     part: 'Foundations',
     title: 'Evals & Engineering Discipline',
@@ -197,6 +209,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 6,
+    metaDescription:
+      'Week 6: build a streaming terminal REPL and the six coding agent tools (read, write, edit, bash, glob, grep) behind a permission system.',
     slug: 'week-6-chat-interface-and-tools',
     part: 'Build the Clone',
     title: 'The Chat Interface & Tools',
@@ -231,6 +245,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 7,
+    metaDescription:
+      'Week 7: context and prompt engineering for agents: assemble the system prompt, load AGENTS.md project rules, and compact long conversations.',
     slug: 'week-7-context-and-prompt-engineering',
     part: 'Build the Clone',
     title: 'Context & Prompt Engineering',
@@ -260,6 +276,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 8,
+    metaDescription:
+      'Week 8: build a vector database from scratch (chunking, embeddings, cosine similarity, re-indexing) and give your agent semantic code search.',
     slug: 'week-8-rag-and-vector-databases',
     part: 'Build the Clone',
     title: 'RAG + Vector Databases',
@@ -291,6 +309,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 9,
+    metaDescription:
+      'Week 9: add planning and memory to an agent: plan mode, a todo list, a definition of done, resumable sessions and persistent memory.',
     slug: 'week-9-planning-and-memory',
     part: 'Build the Clone',
     title: 'Planning & Memory',
@@ -323,6 +343,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 10,
+    metaDescription:
+      'Week 10: artifact rendering, a live-preview server, background tasks, and an OS-enforced sandbox so model-written code stays contained.',
     slug: 'week-10-artifacts-preview-sandbox',
     part: 'Build the Clone',
     title: 'Artifacts, Preview & Sandbox',
@@ -351,6 +373,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 11,
+    metaDescription:
+      'Week 11: request tracing, cost and latency observability, an eval suite for your own agent, and reliability patterns for recovering from mistakes.',
     slug: 'week-11-evals-tracing-reliability',
     part: 'Build the Clone',
     title: 'Evals, Tracing & Reliability',
@@ -379,6 +403,8 @@ export const WEEKS: Week[] = [
   },
   {
     n: 12,
+    metaDescription:
+      'Week 12: sub-agents, parallel orchestration and focused agents, then the final capstone: a complete AI coding agent you built yourself.',
     slug: 'week-12-multi-agent-orchestration',
     part: 'Build the Clone',
     title: 'Multi-Agent Orchestration',

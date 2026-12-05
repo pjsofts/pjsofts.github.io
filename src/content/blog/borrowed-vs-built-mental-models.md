@@ -1,6 +1,9 @@
 ---
 title: "Andrew Ng is right about coding agents. Here's the fastest way to build the mental model he's talking about."
 description: "Ng's AI Engineering Skills Map names 'using coding agents' as one of four core skills — and says it requires a good mental model of how agents work. You can borrow that model from blog posts, or you can build it by building the agent. We argue for building."
+seoTitle: "Coding Agent Mental Models: Borrow or Build?"
+seoDescription: "Andrew Ng says using coding agents takes a good mental model of how agents work. Why building an agent yourself is the fastest way to get one."
+week: 1
 pubDate: 2026-08-21
 tags: ["AI Engineering", "Agents", "Learning", "Curriculum", "Coding Agents"]
 readingTime: 7

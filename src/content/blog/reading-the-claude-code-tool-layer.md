@@ -1,6 +1,9 @@
 ---
 title: "Six tools and a lot of caution: reading Claude Code's tool layer"
 description: "Your agent's six tools are 600 lines. Claude Code's are thousands — and the whole difference is edge cases somebody watched break. Fail-closed defaults, an A/B test they ran and reverted, curly quotes, why Bash(python:*) is an off switch, and the tool list that's sorted for the cache."
+seoTitle: "Inside Claude Code's Tool Layer: Edge Cases That Matter"
+seoDescription: "What makes Claude Code's tools thousands of lines: fail-closed defaults, a reverted A/B test, curly quotes, permission rules and a cache-sorted tool list."
+week: 6
 pubDate: 2026-09-05
 tags: ["Claude Code", "Tool Design", "Agents", "Permissions", "TypeScript"]
 readingTime: 15

@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "og": "astro build && node scripts/og-cards.mjs && astro build",
     "triage": "node scripts/triage-links.ts",
     "tg:build": "node scripts/telegram-post.ts > ../jobs-telegram-fa.txt",
     "tg:send": "node scripts/telegram-send.ts ../jobs-telegram-fa.txt"

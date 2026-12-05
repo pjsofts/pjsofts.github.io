@@ -4,10 +4,18 @@ import '../styles/global.css';
 import '../styles/brand.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { SITE } from '../data/site';
 
 export interface Props {
+  /** The page's full title, used for og:title and as the <title> fallback. */
   title: string;
+  /**
+   * The <title> for search results. Google cuts titles at about 60 characters,
+   * so long headline-style titles should pass a shorter one here.
+   */
+  seoTitle?: string;
   description: string;
   /** Path-only canonical override, e.g. "/blog/foo". Defaults to current URL. */
   canonical?: string;
@@ -27,6 +35,7 @@ export interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   canonical,
   schema = [],
@@ -41,8 +50,16 @@ const {
 // The canonical must be the URL that answers 200, which is also what the sitemap lists.
 const withSlash = (p: string) => (p.endsWith('/') || /\.[a-z0-9]+$/i.test(p) ? p : `${p}/`);
 const canonicalURL = new URL(withSlash(canonical ?? Astro.url.pathname), Astro.site);
-const ogImage = new URL(image ?? '/og-default.png', Astro.site);
-const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+// Share card: an explicit image wins; otherwise the generated card for this
+// path (public/og/<path>.png, made by scripts/og-cards.mjs); otherwise the default.
+const cardSlug = canonicalURL.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '--') || 'home';
+const cardPath = `/og/${cardSlug}.png`;
+const hasCard = existsSync(join(process.cwd(), 'public', cardPath));
+const ogImage = new URL(image ?? (hasCard ? cardPath : '/og-default.png'), Astro.site);
+// The brand suffix only goes on when it still fits in the ~60 characters Google shows.
+const base = seoTitle ?? title;
+const withBrand = `${base} | ${SITE.name}`;
+const fullTitle = base.includes(SITE.name) || withBrand.length > 60 ? base : withBrand;
 
 // Site-wide structured data. The Person and Organization carry stable @ids so
 // every page's Course / BlogPosting can point at the same entities, and sameAs
@@ -53,6 +70,7 @@ const baseSchema = [
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
     name: SITE.name,
+    alternateName: SITE.alternateNames,
     url: SITE.url,
     description: SITE.description,
     inLanguage: 'en',
@@ -66,7 +84,7 @@ const baseSchema = [
     jobTitle: SITE.instructor.jobTitle,
     url: `${SITE.url}/resume/`,
     image: `${SITE.url}/headshot.jpg`,
-    sameAs: [SITE.instructor.linkedin, SITE.org.linkedin],
+    sameAs: [SITE.instructor.linkedin, SITE.instructor.website, SITE.instructor.github, SITE.org.linkedin],
     knowsAbout: ['AI engineering', 'AI agents', 'LLM evals', 'RAG', 'Context engineering', 'Python', 'TypeScript'],
   },
   {
@@ -91,12 +109,12 @@ const baseSchema = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content={SITE.instructor.name} />
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content={SITE.name} />
@@ -110,7 +128,7 @@ const baseSchema = [
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 

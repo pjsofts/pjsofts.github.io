@@ -1,19 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CertQuiz from '../../components/CertQuiz.astro';
+import { SITE } from '../../data/site';
 import { CERT, QUESTIONS } from '../../data/certification';
 import { getCollection } from 'astro:content';
 
 const domains = (await getCollection('certification'))
   .sort((a, b) => a.data.domain - b.data.domain)
-  .map((d) => ({ n: d.data.domain, title: d.data.title, weight: d.data.weight }));
+  .map((d) => ({ n: d.data.domain, title: d.data.title, weight: d.data.weight, id: d.id }));
+
+// The quiz renders in the browser, so this server-rendered part gives search
+// engines and skimmers what the page holds: questions per domain and one worked example.
+const perDomain = domains.map((d) => ({ ...d, count: QUESTIONS.filter((q) => q.domain === d.n).length }));
+const example = QUESTIONS[0];
 ---
 
 <BaseLayout
   theme="paper"
   title={`${CERT.code} Practice Questions — Claude Certified Developer – Professional`}
-  description={`${QUESTIONS.length} original scenario questions for the Claude Certified Developer – Professional exam, with explanations, filterable by domain, plus a 30-item weighted mock exam.`}
+  seoTitle={`${CERT.code} Practice Questions and Mock Exam`}
+  description={`${QUESTIONS.length} original scenario questions for the Claude Certified Developer – Professional exam, with explanations, by domain, plus a 30-item mock exam.`}
   canonical="/certification/practice"
+  schema={[{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: 'Certification', item: `${SITE.url}/certification/` },
+      { '@type': 'ListItem', position: 3, name: 'Practice questions', item: `${SITE.url}/certification/practice/` },
+    ],
+  }]}
 >
   <section class="pg-hero">
     <div class="wrap narrow">
@@ -33,6 +49,34 @@ const domains = (await getCollection('certification'))
       <CertQuiz questions={QUESTIONS} domains={domains} heading="Quiz" />
     </div>
   </section>
+
+  <section class="alt">
+    <div class="wrap narrow">
+      <h2>Questions by domain</h2>
+      <p>Each domain's notes end with the same questions, next to the material they test.</p>
+      <ul class="by-domain">
+        {perDomain.map((d) => (
+          <li>
+            <a href={`/certification/${d.id}/`}>Domain {d.n}: {d.title}</a>
+            <span>{d.count} questions · {d.weight}% of the exam</span>
+          </li>
+        ))}
+      </ul>
+
+      {example && (
+        <div class="worked">
+          <h2>A worked example</h2>
+          <p class="stem">{example.stem}</p>
+          <ul class="opts">
+            {Object.entries(example.options).map(([k, v]) => (
+              <li class={example.answer.includes(k) ? 'right' : ''}><b>{k}.</b> {v}</li>
+            ))}
+          </ul>
+          <p><b>Answer: {example.answer.join(', ')}.</b> {example.explanation}</p>
+        </div>
+      )}
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -44,4 +88,11 @@ const domains = (await getCollection('certification'))
   .pg-hero h1 { margin: .4rem 0 .6rem; font-size: clamp(1.8rem, 4.4vw, 2.7rem); }
   .lede { color: var(--ink-soft); margin: 0; }
   .lede b { color: var(--ink); }
+  .by-domain { list-style: none; padding: 0; margin: 1rem 0 2.4rem; }
+  .by-domain li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+  .by-domain span { color: var(--ink-soft); font-size: .9rem; }
+  .worked .stem { font-weight: 600; color: var(--ink); }
+  .worked .opts { list-style: none; padding: 0; }
+  .worked .opts li { padding: .5rem .8rem; border: 1px solid var(--rule); border-radius: var(--r); margin-bottom: .4rem; background: #fff; }
+  .worked .opts li.right { border-color: #0f8f80; background: #ddf3ef; }
 </style>

@@ -1,6 +1,9 @@
 ---
 title: "Context engineering: the highest-leverage skill in AI engineering"
 description: "The model has no memory — everything it knows on any turn is something you put in the request. How to assemble a system prompt, budget tokens, load project rules, and compact long sessions without losing what matters."
+seoTitle: "Context Engineering for AI Agents: A Practical Guide"
+seoDescription: "Everything a model knows on a turn is what you put in the request. Assemble system prompts, budget tokens, load project rules and compact long sessions."
+week: 7
 pubDate: 2026-07-05
 tags: ["Context Engineering", "Prompt Engineering", "Agents", "Tokens"]
 readingTime: 9

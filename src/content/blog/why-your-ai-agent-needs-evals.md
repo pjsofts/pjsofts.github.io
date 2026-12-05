@@ -1,6 +1,9 @@
 ---
 title: "Why your AI agent needs evals (and how to build them in an afternoon)"
 description: "You never ship an improvement you haven't measured. Golden datasets, deterministic scorers vs LLM-as-judge, negative test cases, and the data flywheel that turns every user correction into a regression test."
+seoTitle: "Why Your AI Agent Needs Evals (and How to Build Them)"
+seoDescription: "You can't ship an improvement you haven't measured. Golden datasets, deterministic scorers vs. LLM-as-judge, negative cases and the data flywheel."
+week: 5
 pubDate: 2026-06-28
 tags: ["Evals", "Testing", "Agents", "LLM-as-judge"]
 readingTime: 8

@@ -1,6 +1,9 @@
 ---
 title: "Chat Completions vs. the Responses API: a practical migration guide"
 description: "The mental-model shift from messages to items, a field-by-field migration map, tool calling with call_id, conversation state, and how the same code runs through the OpenAI SDK, a gateway, and LangChain."
+seoTitle: "Chat Completions vs. Responses API: Migration Guide"
+seoDescription: "Move from OpenAI Chat Completions to the Responses API: messages vs. items, a field-by-field map, tool calls with call_id, and conversation state."
+week: 6
 pubDate: 2026-07-19
 tags: ["OpenAI", "Responses API", "Agents", "API Design", "Migration"]
 readingTime: 12

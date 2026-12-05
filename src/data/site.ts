@@ -1,5 +1,7 @@
 export const SITE = {
-  name: 'AI Engineering',
+  name: 'PJ AI Engineering',
+  /** Older and longer forms of the name, for WebSite.alternateName. */
+  alternateNames: ['AI Engineering', 'Pouria Jahandideh Mentoring'],
   tagline: 'Build an AI agent from scratch',
   url: 'https://pjsofts.github.io',
   description:
@@ -8,6 +10,8 @@ export const SITE = {
     name: 'Pouria Jahandideh',
     role: 'AI Engineer · Engineering Team Lead',
     linkedin: 'https://www.linkedin.com/in/pouria-jahandideh/',
+    website: 'https://pouriajahandideh.com/',
+    github: 'https://github.com/pjsofts',
     email: 'pjsofts@gmail.com',
     location: 'Yerevan, Armenia · Remote',
     jobTitle: 'AI Engineer',

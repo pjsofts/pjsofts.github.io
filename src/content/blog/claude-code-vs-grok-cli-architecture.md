@@ -1,6 +1,9 @@
 ---
 title: "Grok Build vs. Claude Code: two production coding agents, opposite engineering bets"
 description: "A source-level walk through two shipping AI coding agents — xAI's Rust-based Grok Build and Anthropic's TypeScript Claude Code. Same job, opposite instincts on language, UI, sandbox, sessions and editing — and, underneath, the same machine: one loop, one tool contract, compaction at 85%."
+seoTitle: "Claude Code vs. Grok Build: Coding Agent Architecture"
+seoDescription: "A source-level comparison of Claude Code (TypeScript) and Grok Build (Rust): language, UI, sandbox, sessions and editing, and the agent loop they share."
+week: 3
 pubDate: 2026-07-20
 updatedDate: 2026-07-22
 tags: ["Claude Code", "Grok", "Agents", "Architecture", "Rust", "TypeScript"]

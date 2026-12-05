@@ -1,6 +1,9 @@
 ---
 title: "Sandboxing: where your agent's code is allowed to run"
 description: "Letting the model write code is the highest-leverage tool you can give an agent — twelve tool calls collapse into one. It also turns text your agent read into a program running in your process. Thirty lines of node:vm, and the one idea that survives every upgrade to real isolation."
+seoTitle: "Sandboxing AI Agent Code Execution"
+seoDescription: "Letting a model write code turns text it read into a program in your process. Thirty lines of node:vm and the idea that holds up under real isolation."
+week: 10
 pubDate: 2026-08-30
 tags: ["Agents", "Security", "Sandboxing", "Prompt Injection", "TypeScript", "Production"]
 readingTime: 11

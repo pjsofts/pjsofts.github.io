@@ -1,6 +1,8 @@
 ---
 title: "Why a diagram agent went from 91% to 75% without a code change"
 description: "How stricter evals exposed disconnected arrows and labels, how the tool interface changed, and how to inspect all 14 recorded cases."
+seoTitle: "Agent Evals Case Study: 91% to 75% With No Code Change"
+week: 5
 pubDate: 2026-11-27
 tags: ["Evals", "Agents", "Tool design"]
 readingTime: 6

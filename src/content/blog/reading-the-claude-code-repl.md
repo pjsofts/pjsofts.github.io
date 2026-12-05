@@ -1,6 +1,9 @@
 ---
 title: "Reading the real Claude Code: six files that teach you the REPL"
 description: "Claude Code's REPL is 5,005 lines. You should not read it. Here are six small files — streaming, slash commands, abort trees, cancellation, and the cost meter — that carry the actual lessons, with the code inline and every line linked."
+seoTitle: "Reading Claude Code's REPL: Six Files to Study"
+seoDescription: "Skip the 5,005-line REPL. Six small Claude Code files teach streaming, slash commands, abort trees, cancellation and the cost meter, with the code inline."
+week: 6
 pubDate: 2026-08-25
 tags: ["Claude Code", "TypeScript", "CLI", "Streaming", "Architecture"]
 readingTime: 14

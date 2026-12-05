@@ -39,7 +39,12 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      customPages: ['https://pjsofts.github.io/webinar/ai-agent-workflows/demo/'],
+      // Served on this host but built elsewhere: PJ Voice is its own repo's Pages
+      // site under /pj-voice/. (The workflow replay in public/ is noindex: an app
+      // with little text, so its landing page is the one listed.)
+      customPages: ['https://pjsofts.github.io/pj-voice/'],
+      // Slide decks carry noindex (they repeat their landing pages), so they stay out.
+      filter: (page) => !/\/slides\/?$/.test(page),
       serialize(item) {
         const slug = item.url.match(/\/blog\/([^/]+)\/?$/)?.[1];
         item.lastmod = slug && blogDates[slug] ? new Date(blogDates[slug]).toISOString() : buildDate;

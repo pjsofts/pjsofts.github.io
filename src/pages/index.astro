@@ -12,7 +12,7 @@ const clone = WEEKS.filter((w) => w.part === 'Build the Clone');
 const courseSchema = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: SITE.name,
+  name: 'AI Engineering Course: Build an AI Agent From Scratch',
   description: SITE.description,
   provider: { '@id': `${SITE.url}/#org` },
   url: `${SITE.url}/`,
@@ -121,6 +121,7 @@ const marquee = [
 
 <BaseLayout
   title="AI Engineering Course — Build and Evaluate AI Agents From Scratch"
+  seoTitle="AI Engineering Course: Build AI Agents From Scratch"
   description={SITE.description}
   canonical="/"
   theme="paper"
@@ -138,11 +139,14 @@ const marquee = [
 
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="lbl lbl-gold">AI engineering for software developers</span>
-
-        <h1 class="display-1">
-          Build an AI agent from&nbsp;scratch.{' '}
-          <span class="mark-gold">Learn to prove it&nbsp;works.</span>
+        <!-- The sticky-note label sits inside the h1 so the heading carries the
+             search phrase ("AI engineering course") without changing the look. -->
+        <h1 class="hero-h1">
+          <span class="lbl lbl-gold">AI engineering course for software developers</span>
+          <span class="display-1 hero-head">
+            Build an AI agent from&nbsp;scratch.{' '}
+            <span class="mark-gold">Learn to prove it&nbsp;works.</span>
+          </span>
         </h1>
 
         <p class="hero-sub">
@@ -334,8 +338,13 @@ const marquee = [
       </div>
 
       <div class="ctr">
-        <a class="b b-plain" href="/curriculum">Open the full curriculum →</a>
+        <a class="b b-plain" href="/curriculum/">Open the full curriculum →</a>
       </div>
+      <p class="ctr-note">
+        Preparing for a Claude certification? The free
+        <a href="/certification/">CCDV-P study guide</a> covers all eight exam domains with labs and
+        practice questions.
+      </p>
     </div>
   </section>
 
@@ -502,7 +511,13 @@ const marquee = [
   .blob-violet, .blob-gold { display: none; }
   .hero-grid > * { position: relative; z-index: 1; }
 
-  h1.display-1 {
+  .hero-h1 { margin: 0; }
+  /* The label sits inside the h1 for search, but keeps its own type: the
+     heading's tight line-height would squash the sticky note. */
+  .hero-h1 .lbl { line-height: 1.5; letter-spacing: 0.16em; }
+  .ctr-note { text-align: center; margin: 1.2rem auto 0; max-width: 60ch; font-size: .95rem; }
+  .hero-head {
+    display: block;
     margin: 1.4rem 0 0;
     font-size: clamp(2.5rem, 5.4vw, 4.3rem);
     /* `balance` distributes lines evenly, which chops a highlighted clause

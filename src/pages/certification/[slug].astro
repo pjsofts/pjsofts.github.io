@@ -18,6 +18,15 @@ const { Content, headings } = await render(entry);
 const d = entry.data;
 const qs = QUESTIONS.filter((q) => q.domain === d.domain);
 const sections = headings.filter((h) => h.depth === 2);
+// Domain notes are generated in another repo; these keep the meta description
+// within the ~155 characters search results show, without editing that output.
+const META: Record<string, string> = {
+  'agent-architecture':
+    'CCDV-P Domain 1: supervisor/worker and parallel subagents, durable execution, workflow vs. agent decisions, and context policies for long-running agents.',
+  'debugging-incidents':
+    'CCDV-P Domain 4: localize failures to model, harness, tool or data; multi-agent and non-deterministic failures; refusals; mitigation-first incident response.',
+};
+const metaDescription = META[entry.id] ?? (d.description.length <= 160 ? d.description : `${d.description.slice(0, 154).replace(/\s+\S*$/, '')}…`);
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -33,7 +42,8 @@ const breadcrumb = {
 <BaseLayout
   theme="paper"
   title={`Domain ${d.domain}: ${d.title} — ${CERT.code} Study Guide`}
-  description={d.description}
+  seoTitle={`${CERT.code} Domain ${d.domain}: ${d.title}`}
+  description={metaDescription}
   canonical={`/certification/${entry.id}`}
   schema={[breadcrumb]}
 >
