@@ -1,28 +1,39 @@
 ---
-import { SITE, NAV } from '../data/site';
+import { SITE, NAV, NAV_FA } from '../data/site';
 import { COURSE } from '../data/course-resources';
 import Mark from './Mark.astro';
+export interface Props {
+  lang?: 'en' | 'fa';
+  /** The same page in the other language, or that language's home page. */
+  otherLang?: string;
+}
+const { lang = 'en', otherLang = '/fa/' } = Astro.props;
+const fa = lang === 'fa';
+const nav = fa ? NAV_FA : NAV;
 const path = Astro.url.pathname;
-const isActive = (href: string) => href !== '/#course' && path.startsWith(href);
+const isActive = (href: string) => !href.includes('#') && href !== '/fa/' && path.startsWith(href);
 ---
 
 <header class="site-header">
   <div class="wrap hdr">
-    <a href="/" class="brand" aria-label={`${SITE.name} — home`}>
+    <a href={fa ? '/fa/' : '/'} class="brand" aria-label={fa ? `${SITE.name}، صفحه اصلی` : `${SITE.name} — home`}>
       <Mark size={34} />
       <span class="brand-txt">PJ&nbsp;AI&nbsp;ENGINEERING</span>
     </a>
 
     <input type="checkbox" id="nav-toggle" hidden />
-    <label for="nav-toggle" class="burger" aria-label="Toggle navigation">
+    <label for="nav-toggle" class="burger" aria-label={fa ? 'باز و بسته کردن منو' : 'Toggle navigation'}>
       <span></span><span></span><span></span>
     </label>
 
-    <nav class="nav" aria-label="Main">
-      {NAV.map((n) => (
+    <nav class="nav" aria-label={fa ? 'منوی اصلی' : 'Main'}>
+      {nav.map((n) => (
         <a href={n.href} class={isActive(n.href) ? 'on' : ''}>{n.label}</a>
       ))}
-      <a class="btn btn-primary nav-cta" href={COURSE.lab}>Start the free lab</a>
+      <a class="lang-switch" href={otherLang} hreflang={fa ? 'en' : 'fa'} lang={fa ? 'en' : 'fa'}>
+        {fa ? 'English' : 'فارسی'}
+      </a>
+      <a class="btn btn-primary nav-cta" href={COURSE.lab}>{fa ? 'شروع آزمایشگاه رایگان' : 'Start the free lab'}</a>
     </nav>
   </div>
 </header>
@@ -49,13 +60,15 @@ const isActive = (href: string) => href !== '/#course' && path.startsWith(href);
   .nav a.on { color: var(--gold); }
   .nav-cta { font-size: .85rem !important; padding: .55rem 1.15rem !important; color: #33270a !important; }
 
+  .lang-switch { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; }
+  .lang-switch[lang='fa'] { font-family: "Vazirmatn", var(--sans); }
   .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: .4rem; }
   .burger span { display: block; width: 22px; height: 2px; background: var(--fg); border-radius: 2px; }
 
   @media (max-width: 900px) {
     .burger { display: flex; }
     .nav {
-      position: absolute; top: 66px; left: 0; right: 0;
+      position: absolute; top: 66px; inset-inline: 0;
       flex-direction: column; align-items: flex-start; gap: 0;
       background: var(--ink-800);
       border-bottom: 1px solid var(--line);

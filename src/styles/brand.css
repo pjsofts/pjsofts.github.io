@@ -603,3 +603,21 @@ html[data-theme="paper"] .lbl:not(.lbl-gold) { color: var(--gold-deep); }
 html[data-theme="paper"] .lbl:not(.lbl-gold)::before,
 html[data-theme="paper"] .eyebrow::before { background: #c4853f; }
 html[data-theme="paper"] .wk-n { color: var(--violet); }
+
+/* ---------- Persian (right-to-left) -----------------------
+   Vazirmatn carries the Arabic script; Latin words fall through to the
+   brand fonts. Arabic script must never be letter-spaced or upper-cased:
+   spacing breaks the joins between letters. Code stays left-to-right. */
+html[lang="fa"] {
+  --display: "Vazirmatn", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Vazirmatn", "Inter", ui-sans-serif, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --mono: "Vazirmatn", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font: var(--sans);
+}
+html[lang="fa"] body { line-height: 1.85; }
+html[lang="fa"] :is(h1, h2, h3, .display-1, .display-2, .display-3) { line-height: 1.45; letter-spacing: 0; }
+html[lang="fa"] :is(.lbl, .pill, .nav a, .ftr h4, .fb-name, .brand-txt, .studio-note, .kicker, .wk-ship, .wnum, .tag) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang="fa"] :is(pre, code, kbd, samp) { direction: ltr; unicode-bidi: isolate; }

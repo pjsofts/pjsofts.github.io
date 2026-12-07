@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomePage from '../../components/HomePage.astro';
+import { HOME_FA } from '../../data/home-copy';
+import { courseSchema, faqSchema } from '../../data/schema';
+
+const c = HOME_FA;
+const description =
+  'عملی‌ترین و عمیق‌ترین دوره مهندسی هوش مصنوعی در ایران، برای مهندسان نرم‌افزار باتجربه: در ۱۲ هفته یک AI Agent را از صفر بسازید، Eval کنید و به پروداکشن ببرید.';
+---
+
+<BaseLayout
+  title="دوره مهندسی هوش مصنوعی در ایران: ساخت AI Agent از صفر"
+  seoTitle="دوره مهندسی هوش مصنوعی در ایران | ساخت AI Agent"
+  description={description}
+  canonical="/fa/"
+  theme="paper"
+  lang="fa"
+  alternates={{ en: '/', fa: '/fa/' }}
+  schema={[courseSchema('fa', description), faqSchema(c.faq.items)]}
+>
+  <HomePage c={c} lang="fa" />
+</BaseLayout>

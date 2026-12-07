@@ -3,6 +3,8 @@ import { SITE } from '../data/site';
 import { COURSE } from '../data/course-resources';
 import Mark from './Mark.astro';
 const year = new Date().getFullYear();
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'fa' };
+const fa = lang === 'fa';
 ---
 
 <footer class="ftr">
@@ -13,14 +15,54 @@ const year = new Date().getFullYear();
           <Mark size={38} />
           <div>
             <div class="fb-name">{SITE.name.toUpperCase()}</div>
-            <div class="fb-sub">{SITE.tagline}</div>
+            <div class="fb-sub">{fa ? 'ساخت AI Agent از صفر' : SITE.tagline}</div>
           </div>
         </div>
-        <p class="fdesc">
-          Hands-on AI engineering for software developers. Start with a free lab or
-          build a coding agent in the 12-week live mentorship.
-        </p>
+        {fa ? (
+          <p class="fdesc">
+            عملی‌ترین دوره مهندسی هوش مصنوعی در ایران، برای مهندسان نرم‌افزار باتجربه.
+            آنلاین، از تهران و هر شهر دیگری.
+          </p>
+        ) : (
+          <p class="fdesc">
+            Hands-on AI engineering for experienced software engineers moving into AI. Start
+            with a free lab or build a coding agent in the 12-week live mentorship.
+          </p>
+        )}
       </div>
+
+      {fa && (
+        <>
+          <div>
+            <h4>دوره</h4>
+            <a href="/fa/">صفحه اصلی دوره</a>
+            <a href="/fa/curriculum/">سرفصل‌ها</a>
+            <a href="/fa/#audience">مخاطب دوره</a>
+            <a href="/fa/#faq">پرسش‌های پرتکرار</a>
+            <a href="/fa/#mentorship">ثبت‌نام</a>
+          </div>
+          <div>
+            <h4>منابع رایگان (انگلیسی)</h4>
+            <a href={COURSE.lab}>آزمایشگاه رایگان</a>
+            <a href={COURSE.demo}>دموی Workflowها</a>
+            <a href="/blog">وبلاگ</a>
+            <a href="/webinar/job-hunting-ai/">وبینار کاریابی در عصر AI</a>
+          </div>
+          <div>
+            <h4>ارتباط</h4>
+            <a href={SITE.telegram.href} target="_blank" rel="noopener">کانال تلگرام ↗</a>
+            <a href={SITE.instructor.linkedin} target="_blank" rel="noopener me">لینکدین ↗</a>
+            <a href={`mailto:${SITE.instructor.email}`}>{SITE.instructor.email}</a>
+          </div>
+          <div>
+            <h4>English</h4>
+            <a href="/" hreflang="en" lang="en">AI Engineering Course</a>
+            <a href="/curriculum/" hreflang="en" lang="en">Curriculum</a>
+            <a href="/resume/" hreflang="en" lang="en">Instructor</a>
+          </div>
+        </>
+      )}
+      {!fa && (<>
 
       <div>
         <h4>Course</h4>
@@ -60,12 +102,23 @@ const year = new Date().getFullYear();
         <a href={SITE.org.linkedin} target="_blank" rel="noopener">Daily lessons on LinkedIn ↗</a>
         <a href={SITE.telegram.href} target="_blank" rel="noopener">Telegram — job alerts ↗</a>
         <a href={`mailto:${SITE.instructor.email}`}>{SITE.instructor.email}</a>
+        <a href="/fa/" hreflang="fa" lang="fa">دوره به فارسی</a>
       </div>
+      </>)}
     </div>
 
     <div class="ftr-bot">
-      <span>© {year} {SITE.instructor.name}. All rights reserved.</span>
-      <span class="fnote">Built from scratch — like everything else in this course.</span>
+      {fa ? (
+        <>
+          <span>© {year} پوریا جهاندیده. همه حقوق محفوظ است.</span>
+          <span class="fnote">از صفر ساخته شده، مثل همه چیز در این دوره.</span>
+        </>
+      ) : (
+        <>
+          <span>© {year} {SITE.instructor.name}. All rights reserved.</span>
+          <span class="fnote">Built from scratch — like everything else in this course.</span>
+        </>
+      )}
     </div>
   </div>
 </footer>

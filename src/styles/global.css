@@ -200,12 +200,14 @@ section { padding: 4.5rem 0; }
 .prose img { border-radius: 12px; border: 1px solid var(--line); }
 
 /* ---------- skip link (a11y) ---------- */
+/* Hidden above the page rather than off to the side: a skip link parked at
+   left:-9999px becomes 10,000px of horizontal scroll on a right-to-left page. */
 .skip {
-  position: absolute; left: -9999px; top: 0;
+  position: absolute; inset-inline-start: 0; top: 0; transform: translateY(-120%);
   background: var(--gold); color: #2a2007; padding: .7rem 1.1rem;
   border-radius: 0 0 8px 0; font-weight: 700; z-index: 200;
 }
-.skip:focus { left: 0; }
+.skip:focus { transform: none; }
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 

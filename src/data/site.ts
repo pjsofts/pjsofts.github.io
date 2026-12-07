@@ -1,11 +1,11 @@
 export const SITE = {
   name: 'PJ AI Engineering',
   /** Older and longer forms of the name, for WebSite.alternateName. */
-  alternateNames: ['AI Engineering', 'Pouria Jahandideh Mentoring'],
+  alternateNames: ['AI Engineering', 'Pouria Jahandideh Mentoring', 'دوره مهندسی هوش مصنوعی پوریا جهاندیده'],
   tagline: 'Build an AI agent from scratch',
   url: 'https://pjsofts.github.io',
   description:
-    'Learn AI engineering by building and evaluating an agent from scratch. Start with a free Python lab, then explore the 12-week curriculum and live mentorship.',
+    'Hands-on AI engineering course for experienced software engineers moving into AI: build and evaluate an AI agent from scratch in 12 weeks. Free starter lab.',
   instructor: {
     name: 'Pouria Jahandideh',
     role: 'AI Engineer · Engineering Team Lead',
@@ -59,4 +59,13 @@ export const NAV = [
   { label: 'Teach', href: '/teach' },
   { label: 'Blog', href: '/blog' },
   { label: 'Instructor', href: '/resume' },
+] as const;
+
+/** Persian navigation. Pages without a Persian version link to the English one. */
+export const NAV_FA = [
+  { label: 'دوره', href: '/fa/#course' },
+  { label: 'مخاطب دوره', href: '/fa/#audience' },
+  { label: 'سرفصل‌ها', href: '/fa/curriculum/' },
+  { label: 'ثبت‌نام', href: '/fa/#mentorship' },
+  { label: 'وبلاگ (انگلیسی)', href: '/blog' },
 ] as const;

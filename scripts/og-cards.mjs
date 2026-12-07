@@ -45,6 +45,8 @@ function label(path, html) {
   const mins = html.match(/(\d+) min read/)?.[1];
   const week = path.match(/^curriculum\/week-(\d+)-/)?.[1];
   if (path === '') return '12-week AI engineering course';
+  if (path === 'fa') return 'دوره ۱۲ هفته‌ای مهندسی هوش مصنوعی';
+  if (path === 'fa/curriculum') return 'سرفصل‌های ۱۲ هفته';
   if (path === 'blog') return 'AI engineering blog';
   if (path.startsWith('blog/')) return mins ? `Article · ${mins} min read` : 'Article';
   if (week) return `Week ${week} · AI engineering course`;
@@ -64,7 +66,9 @@ const headSize = (t) => (t.length <= 34 ? 84 : t.length <= 56 ? 70 : t.length <=
 
 const fonts = join(ROOT, 'public', 'fonts');
 const logo = join(ROOT, 'public', 'logo-mark.png');
-const card = ({ lbl, title, sub }) => `<!doctype html><html><head><meta charset="utf-8"><style>
+const card = ({ lbl, title, sub, rtl }) => `<!doctype html><html${rtl ? ' lang="fa" dir="rtl"' : ''}><head><meta charset="utf-8"><style>
+@font-face { font-family: "Vazirmatn"; font-weight: 100 900; src: url("file://${fonts}/vazirmatn-arabic.woff2"); unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+html[dir=rtl] h1, html[dir=rtl] p, html[dir=rtl] .lbl { font-family: "Vazirmatn", "Space Grotesk", sans-serif !important; letter-spacing: 0 !important; line-height: 1.5 !important; }
 @font-face { font-family: "Space Grotesk"; font-weight: 400 700; src: url("file://${fonts}/space-grotesk.woff2"); }
 @font-face { font-family: "Inter"; font-weight: 100 900; src: url("file://${fonts}/inter.woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("file://${fonts}/jetbrains-mono.woff2"); }
@@ -109,7 +113,8 @@ for (const file of pages.sort()) {
   const title = meta(html, 'og:title').replace(/\s+\|\s+[^|]+$/, '').trim();
   const sub = meta(html, 'og:description') || meta(html, 'description');
   const src = join(tmp, `${slug}.html`);
-  writeFileSync(src, card({ lbl: label(path, html), title, sub }));
+  const rtl = /<html[^>]*dir="rtl"/.test(html);
+  writeFileSync(src, card({ lbl: label(path, html), title, sub, rtl }));
   execFileSync(CHROME, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
     '--allow-file-access-from-files', '--window-size=1200,630', '--virtual-time-budget=2000',

@@ -1,0 +1,148 @@
+---
+/**
+ * The 12-week curriculum in Persian. Week detail pages are English only,
+ * so each card links to the English week and says so.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE } from '../../../data/site';
+import { COURSE } from '../../../data/course-resources';
+import { WEEKS_WITH_FA, faNum } from '../../../data/weeks-fa';
+import { AUDIENCE } from '../../../data/schema';
+
+const foundations = WEEKS_WITH_FA.filter((w) => w.part === 'Foundations');
+const clone = WEEKS_WITH_FA.filter((w) => w.part === 'Build the Clone');
+const label = (n: number) => `هفته ${faNum(n)}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'سرفصل‌های دوره ۱۲ هفته‌ای مهندسی هوش مصنوعی',
+  inLanguage: 'fa',
+  itemListElement: WEEKS_WITH_FA.map((w) => ({
+    '@type': 'ListItem',
+    position: w.n,
+    name: `${label(w.n)}: ${w.fa.title}`,
+    description: w.fa.summary,
+    url: `${SITE.url}/curriculum/${w.slug}/`,
+  })),
+};
+const groups = [
+  { pill: 'بخش اول | هفته ۱ تا ۵', h: 'مبانی', p: 'اجزای پایه مهندسی هوش مصنوعی مدرن: Agent Loop، الگوهای Workflow، یک Harness برای پروداکشن، Background Agent و ارزیابی. پنج هفته‌ای که بیشتر دوره‌ها هرگز به آن نمی‌رسند.', weeks: foundations },
+  { pill: 'بخش دوم | هفته ۶ تا ۱۲', h: 'ساخت کلون', p: 'هر هفته یک زیرسیستم. ابزار شما، mycode، هر هفته یک قابلیت واقعی پیدا می‌کند و تا هفته ۱۲ کدبیس می‌خواند، فایل ویرایش می‌کند، برنامه می‌ریزد، به خاطر می‌سپارد، کارش را پیش‌نمایش می‌دهد، خودش را Trace می‌کند و تیمی از Sub-Agentها را هماهنگ می‌کند.', weeks: clone },
+];
+---
+
+<BaseLayout
+  theme="paper"
+  lang="fa"
+  alternates={{ en: '/curriculum/', fa: '/fa/curriculum/' }}
+  title="سرفصل‌های دوره ۱۲ هفته‌ای مهندسی هوش مصنوعی"
+  seoTitle="سرفصل‌های دوره مهندسی هوش مصنوعی، هفته به هفته"
+  description="سرفصل‌های دوره ۱۲ هفته‌ای AI Engineering، هفته به هفته: Agent Loop، Workflow، Harness، Eval، RAG، Context Engineering، حافظه، Sandbox و Multi-Agent."
+  canonical="/fa/curriculum"
+  schema={[schema]}
+>
+  <section class="pg-hero">
+    <div class="wrap">
+      <span class="pill pill-gold">نقشه راه</span>
+      <h1>۱۲ هفته،<br />یک محصول واقعی</h1>
+      <p class="sub">
+        پنج هفته اول ابزارها، Workflowها، Harness و Eval را پوشش می‌دهد. در هفت هفته بعد همه را
+        روی یک Coding Agent پیاده می‌کنید. با تمرین‌های رایگان شروع کنید یا کل مسیر را در دوره
+        زنده با منتور بسازید.
+      </p>
+      <p class="sub aud"><b>مخاطب دوره:</b> {AUDIENCE.fa}</p>
+      <div class="actions">
+        <a class="b b-ink" href={COURSE.lab}>شروع آزمایشگاه رایگان ←</a>
+        <a class="b b-plain" href="/fa/#mentorship">دوره زنده با منتور</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      {groups.map((g, i) => (
+        <>
+          <div class={`part-intro ${i ? 'second' : ''}`}>
+            <span class="pill pill-violet">{g.pill}</span>
+            <h2>{g.h}</h2>
+            <p>{g.p}</p>
+          </div>
+          <div class="grid g2">
+            {g.weeks.map((w) => (
+              <a class="card wcard" href={`/curriculum/${w.slug}/`} hreflang="en">
+                <div class="wtop">
+                  <span class="wnum">{label(w.n)}</span>
+                  <span class="whrs">{w.fa.hours}</span>
+                </div>
+                <h3>{w.fa.title}</h3>
+                <div class="wsub">{w.fa.subtitle}</div>
+                <p class="wsum">{w.fa.summary}</p>
+                <div class="wtopics" dir="ltr">
+                  {w.topics.slice(0, 5).map((t) => <span class="tag">{t}</span>)}
+                </div>
+                <div class="wship">🛠 خروجی: <b>{w.fa.ship}</b></div>
+                <div class="en-note">جزئیات این هفته (به انگلیسی) ←</div>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap narrow ctr">
+      <h2>پایان هفته ۱۲ جزوه ندارید. یک ابزار دارید.</h2>
+      <p>
+        یک AI Coding Agent کامل و کارا که خودتان از صفر ساخته‌اید، و آن‌قدر عمیق فهمیده‌اید که
+        می‌توانید تک‌تک خطوطش را توضیح دهید.
+      </p>
+      <a class="btn btn-primary" href="/fa/#mentorship">دوره زنده با منتور ←</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pg-hero {
+    padding: 4rem 0 3rem;
+    background:
+      radial-gradient(900px 500px at 78% -20%, rgba(74, 46, 160, .55) 0%, rgba(74, 46, 160, 0) 60%),
+      linear-gradient(158deg, #211a3e 0%, #171233 60%, #0d0b1c 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-hero h1 { margin: 1rem 0 0; }
+  .sub { font-size: 1.1rem; max-width: 64ch; margin-top: 1.1rem; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
+  .part-intro { margin: 1rem 0 1.6rem; max-width: 68ch; }
+  .part-intro.second { margin-top: 3.6rem; }
+  .part-intro h2 { margin: .8rem 0 .4rem; }
+  .part-intro p { margin: 0; }
+
+  .wcard { display: flex; flex-direction: column; text-decoration: none; }
+  .wcard:hover { text-decoration: none; }
+  .wtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; }
+  .wnum { font-size: .8rem; font-weight: 800; color: var(--gold); }
+  .whrs { font-size: .74rem; color: var(--fg-dimmer); }
+  .wcard h3 { margin: 0 0 .15rem; color: var(--fg); font-size: 1.2rem; }
+  .wsub { color: var(--violet-lt); font-size: .9rem; margin-bottom: .7rem; }
+  .wsum { font-size: .9rem; margin-bottom: .9rem; flex: 1; }
+  .wtopics { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .9rem; }
+  .tag {
+    font-size: .72rem; padding: .2rem .55rem; border-radius: 999px;
+    background: rgba(109, 75, 208, .16); border: 1px solid var(--line);
+    color: var(--fg-dim);
+  }
+  .wship { font-size: .84rem; color: var(--fg-dim); border-top: 1px solid var(--line); padding-top: .75rem; }
+  .wship b { color: var(--gold); font-weight: 700; }
+
+  .final {
+    background: radial-gradient(700px 340px at 50% 0%, rgba(109, 75, 208, .3) 0%, rgba(109, 75, 208, 0) 70%), var(--ink-800);
+    border-top: 1px solid var(--line);
+  }
+  .ctr { text-align: center; }
+  .final p { max-width: 52ch; margin: 0 auto 1.7rem; }
+  .en-note { font-size: .82rem; color: var(--fg-dimmer); margin-top: .6rem; }
+  .aud { margin-top: 1.4rem; max-width: 64ch; font-size: 1rem; }
+</style>
