@@ -99,8 +99,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 
 blockquote {
   margin: 1.5rem 0;
-  padding: .2rem 0 .2rem 1.15rem;
-  border-left: 3px solid var(--violet);
+  padding-block: .2rem; padding-inline: 1.15rem 0;
+  border-inline-start: 3px solid var(--violet);
   color: var(--fg-dim);
   font-style: italic;
 }
@@ -194,7 +194,7 @@ section { padding: 4.5rem 0; }
 .prose { font-size: 1.055rem; }
 .prose h2 { margin-top: 2.6rem; padding-top: .3rem; }
 .prose h3 { margin-top: 1.9rem; color: #ded5ff; }
-.prose ul, .prose ol { color: var(--fg-dim); padding-left: 1.3rem; margin: 0 0 1.15em; }
+.prose ul, .prose ol { color: var(--fg-dim); padding-inline-start: 1.3rem; margin: 0 0 1.15em; }
 .prose li { margin-bottom: .42em; }
 .prose li::marker { color: var(--violet-lt); }
 .prose img { border-radius: 12px; border: 1px solid var(--line); }

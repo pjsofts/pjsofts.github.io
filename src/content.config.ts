@@ -1,28 +1,37 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const blogSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  /** Shorter <title> for search results (~60 characters). The h1 keeps `title`. */
+  seoTitle: z.string().optional(),
+  /** Meta description (~155 characters). The lede on the page keeps `description`. */
+  seoDescription: z.string().optional(),
+  /** The curriculum week this article belongs to; links the two both ways. */
+  week: z.number().int().min(1).max(12).optional(),
+  pubDate: z.coerce.date(),
+  updatedDate: z.coerce.date().optional(),
+  tags: z.array(z.string()).default([]),
+  /** Reading time in minutes, hand-set for accuracy. */
+  readingTime: z.number().optional(),
+  /** Hero image, root-relative from /public — e.g. "/articles/prompt-caching.png". */
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  featured: z.boolean().default(false),
+  draft: z.boolean().default(false),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    /** Shorter <title> for search results (~60 characters). The h1 keeps `title`. */
-    seoTitle: z.string().optional(),
-    /** Meta description (~155 characters). The lede on the page keeps `description`. */
-    seoDescription: z.string().optional(),
-    /** The curriculum week this article belongs to; links the two both ways. */
-    week: z.number().int().min(1).max(12).optional(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([]),
-    /** Reading time in minutes, hand-set for accuracy. */
-    readingTime: z.number().optional(),
-    /** Hero image, root-relative from /public — e.g. "/articles/prompt-caching.png". */
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    featured: z.boolean().default(false),
-    draft: z.boolean().default(false),
-  }),
+  schema: blogSchema,
+});
+
+// Persian translations, served at /fa/blog/<id>/. A post here takes the same
+// file name as its English original, which is how the two are paired for hreflang.
+const blogFa = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog-fa' }),
+  schema: blogSchema,
 });
 
 // Study notes for the Claude Certified Developer – Professional guide.
@@ -38,4 +47,4 @@ const certification = defineCollection({
   }),
 });
 
-export const collections = { blog, certification };
+export const collections = { blog, blogFa, certification };

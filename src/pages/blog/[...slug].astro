@@ -4,7 +4,7 @@ import { SITE } from '../../data/site';
 import EmailSignup from '../../components/EmailSignup.astro';
 import { COURSE } from '../../data/course-resources';
 import { WEEKS, weekLabel } from '../../data/weeks';
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -13,6 +13,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
+// A Persian translation, if one exists, shares the post's id.
+const persian = await getEntry('blogFa', post.id);
 
 const all = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -65,6 +67,7 @@ const breadcrumb = {
 
 <BaseLayout
   theme="paper"
+  alternates={persian ? { en: `/blog/${post.id}/`, fa: `/fa/blog/${persian.id}/` } : undefined}
   title={post.data.title}
   seoTitle={post.data.seoTitle}
   description={post.data.seoDescription ?? post.data.description}

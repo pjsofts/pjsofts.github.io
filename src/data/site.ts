@@ -67,5 +67,5 @@ export const NAV_FA = [
   { label: 'مخاطب دوره', href: '/fa/#audience' },
   { label: 'سرفصل‌ها', href: '/fa/curriculum/' },
   { label: 'ثبت‌نام', href: '/fa/#mentorship' },
-  { label: 'وبلاگ (انگلیسی)', href: '/blog' },
+  { label: 'وبلاگ', href: '/fa/blog/' },
 ] as const;

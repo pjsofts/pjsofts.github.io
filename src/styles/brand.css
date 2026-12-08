@@ -462,7 +462,7 @@ html[data-theme="paper"] pre {
 html[data-theme="paper"] pre code { color: inherit; background: none; border: 0; }
 
 html[data-theme="paper"] blockquote {
-  border-left: 3px solid var(--gold);
+  border-inline-start: 3px solid var(--gold);
   color: var(--ink-soft);
   font-style: normal;
 }
@@ -621,3 +621,5 @@ html[lang="fa"] :is(.lbl, .pill, .nav a, .ftr h4, .fb-name, .brand-txt, .studio-
   text-transform: none;
 }
 html[lang="fa"] :is(pre, code, kbd, samp) { direction: ltr; unicode-bidi: isolate; }
+html[lang="fa"] .prose ol { list-style-type: persian; }
+html[lang="fa"] .prose :is(th, td) { text-align: start; }
