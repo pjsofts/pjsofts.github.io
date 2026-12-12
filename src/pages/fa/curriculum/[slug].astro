@@ -1,0 +1,253 @@
+---
+/**
+ * Persian week detail page (RTL). Mirrors /curriculum/<slug>/; copy lives in
+ * weeks-fa.ts (card copy) and weeks-fa-detail.ts (intro, parts, outcomes).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE } from '../../../data/site';
+import { WEEK_RESOURCES } from '../../../data/course-resources';
+import { WEEKS_WITH_FA, faNum } from '../../../data/weeks-fa';
+import { WEEKS_FA_DETAIL } from '../../../data/weeks-fa-detail';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return WEEKS_WITH_FA.map((w) => {
+    const detail = WEEKS_FA_DETAIL[w.slug];
+    if (!detail) throw new Error(`weeks-fa-detail.ts: no Persian detail for ${w.slug}`);
+    return { params: { slug: w.slug }, props: { week: w, detail } };
+  });
+}
+
+const { week, detail } = Astro.props;
+const idx = WEEKS_WITH_FA.findIndex((w) => w.n === week.n);
+const prev = WEEKS_WITH_FA[idx - 1];
+const next = WEEKS_WITH_FA[idx + 1];
+const label = (n: number) => `هفته ${faNum(n)}`;
+const enPath = `/curriculum/${week.slug}/`;
+const faPath = `/fa/curriculum/${week.slug}/`;
+const [featured, ...materials] = WEEK_RESOURCES[week.n] ?? [];
+const partName = week.part === 'Foundations' ? 'مبانی' : 'ساخت کلون';
+
+// Articles for this week: the Persian translation where one exists, else the English post.
+const faPosts = await getCollection('blogFa', ({ data }) => !data.draft && data.week === week.n);
+const enPosts = await getCollection('blog', ({ data }) => !data.draft && data.week === week.n);
+const faIds = new Set(faPosts.map((p) => p.id));
+const posts = [
+  ...faPosts.map((p) => ({ href: `/fa/blog/${p.id}/`, title: p.data.title, en: false, date: p.data.pubDate })),
+  ...enPosts.filter((p) => !faIds.has(p.id)).map((p) => ({ href: `/blog/${p.id}/`, title: p.data.title, en: true, date: p.data.pubDate })),
+].sort((a, b) => Number(a.en) - Number(b.en) || b.date.valueOf() - a.date.valueOf());
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: `${label(week.n)}: ${week.fa.title} | دوره مهندسی هوش مصنوعی`,
+  description: week.fa.summary,
+  url: `${SITE.url}${faPath}`,
+  provider: { '@id': `${SITE.url}/#org` },
+  instructor: { '@id': `${SITE.url}/#instructor` },
+  inLanguage: 'fa',
+  offers: { '@type': 'Offer', category: 'Paid', price: SITE.cohort.price, priceCurrency: SITE.cohort.currency, url: `${SITE.url}/fa/#mentorship` },
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT6H' },
+  isPartOf: { '@id': `${SITE.url}/fa/#course` },
+  teaches: detail.topics,
+};
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'خانه', item: `${SITE.url}/fa/` },
+    { '@type': 'ListItem', position: 2, name: 'سرفصل‌ها', item: `${SITE.url}/fa/curriculum/` },
+    { '@type': 'ListItem', position: 3, name: label(week.n), item: `${SITE.url}${faPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  theme="paper"
+  lang="fa"
+  alternates={{ en: enPath, fa: faPath }}
+  title={`${label(week.n)}: ${week.fa.title} | دوره مهندسی هوش مصنوعی`}
+  description={detail.metaDescription}
+  canonical={faPath}
+  schema={[schema, breadcrumb]}
+>
+  <section class="pg-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسیر صفحه">
+        <a href="/fa/">خانه</a> <span>/</span>
+        <a href="/fa/curriculum/">سرفصل‌ها</a> <span>/</span>
+        <span class="cur">{label(week.n)}</span>
+      </nav>
+      <span class="pill pill-gold">{label(week.n)} | {partName}</span>
+      <h1>{week.fa.title}</h1>
+      <p class="wsubtitle">{week.fa.subtitle}</p>
+      <div class="meta">
+        <span>⏱ {week.fa.hours}</span>
+        <span dir="ltr">{week.stack ?? '🐍 Python / 🔷 TypeScript'}</span>
+        <span class="ship">🛠 خروجی: {week.fa.ship}</span>
+      </div>
+      <div class="week-actions">
+        <a class="b b-ink" href="/fa/#mentorship">ثبت‌نام در دوره زنده ←</a>
+        {featured && <a class="b b-plain" href={featured.href} hreflang="en">{featured.label} (انگلیسی)</a>}
+        {week.slides && <a class="b b-plain" href={week.slides} hreflang="en">اسلایدها (انگلیسی)</a>}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cols">
+        <article class="main-col">
+          <div class="eyebrow">این هفته درباره چیست</div>
+          {detail.intro.map((p) => <p class="intro-p">{p}</p>)}
+
+          <h2>قدم به قدم</h2>
+          <p>هر بخش یک قابلیت به همان کدبیس اضافه می‌کند و هر کدام یک نقطه قابل‌اجراست.</p>
+          <ol class="parts">
+            {detail.parts.map((p, i) => (
+              <li>
+                <span class="pn">{faNum(String(i + 1).padStart(2, '0'))}</span>
+                <span class="pbody">
+                  <b>{p.title}</b>
+                  <span>{p.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <h2>بعد از این هفته می‌توانید</h2>
+          <ul class="tick">
+            {detail.outcomes.map((o) => <li>{o}</li>)}
+          </ul>
+
+          {posts.length > 0 && (
+            <>
+              <h2>مقاله‌های این هفته</h2>
+              <ul class="week-posts">
+                {posts.map((p) => (
+                  <li>
+                    <a href={p.href} hreflang={p.en ? 'en' : undefined}>
+                      <span dir="auto">{p.title}</span>
+                      {p.en && <small> (انگلیسی)</small>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </article>
+
+        <aside class="side">
+          <div class="side-box">
+            <h3>سرفصل‌ها</h3>
+            <div class="tags">
+              {detail.topics.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          </div>
+          {materials.length > 0 && (
+            <div class="side-box">
+              <h3>کد کارگاه (انگلیسی)</h3>
+              <ul class="resources" dir="ltr">
+                {materials.map((m) => <li><a href={m.href} hreflang="en">{m.label}</a></li>)}
+              </ul>
+            </div>
+          )}
+          <div class="side-box cta-box">
+            <h3>دوره زنده با منتور</h3>
+            <p>
+              این هفته و یازده هفته دیگر را با جلسه زنده، Code Review و رفع گیر بسازید.
+              {faNum(SITE.cohort.price)} دلار برای کل {faNum(SITE.cohort.weeks)} هفته؛ دوره جدید ابتدای هر ماه میلادی شروع می‌شود.
+            </p>
+            <a class="btn btn-primary full" href="/fa/#mentorship">جزئیات و ثبت‌نام ←</a>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="هفته‌ها">
+        {prev ? (
+          <a class="pg prev" href={`/fa/curriculum/${prev.slug}/`}>
+            <span class="pl">→ هفته قبل</span>
+            <span class="pt">{label(prev.n)}: {prev.fa.title}</span>
+          </a>
+        ) : <span />}
+        {next ? (
+          <a class="pg next" href={`/fa/curriculum/${next.slug}/`}>
+            <span class="pl">هفته بعد ←</span>
+            <span class="pt">{label(next.n)}: {next.fa.title}</span>
+          </a>
+        ) : <span />}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .week-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+  .resources { margin: 0; padding-left: 1.2rem; }
+  .week-posts { list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  .week-posts li { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .week-posts a { display: block; font-weight: 600; }
+  .week-posts small { font-weight: 400; color: var(--fg-dimmer); }
+  .pg-hero {
+    padding: 2.4rem 0 2.8rem;
+    background:
+      radial-gradient(900px 480px at 22% -25%, rgba(74, 46, 160, .5) 0%, rgba(74, 46, 160, 0) 60%),
+      linear-gradient(202deg, #211a3e 0%, #171233 60%, #0d0b1c 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .crumbs { font-size: .82rem; color: var(--fg-dimmer); margin-bottom: 1.3rem; }
+  .crumbs a { color: var(--fg-dim); }
+  .crumbs span { margin: 0 .35rem; }
+  .crumbs .cur { color: var(--gold); }
+  .pg-hero h1 { margin: 1rem 0 .2rem; font-size: clamp(1.9rem, 4.6vw, 3rem); }
+  .wsubtitle { font-size: 1.2rem; color: var(--violet-lt); margin-bottom: 1.2rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 1.3rem; font-size: .87rem; color: var(--fg-dimmer); }
+  .meta .ship { color: var(--gold); }
+
+  .cols { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start; }
+  .intro-p { font-size: 1.04rem; }
+  .main-col h2 { margin-top: 2.6rem; }
+
+  ol.parts { list-style: none; padding: 0; margin: 1.4rem 0 0; }
+  ol.parts li { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .pn { flex: none; font-size: .9rem; font-weight: 700; color: var(--gold); padding-top: .12rem; width: 26px; }
+  .pbody { display: flex; flex-direction: column; gap: .2rem; }
+  .pbody b { color: var(--fg); font-size: 1rem; }
+  .pbody span { color: var(--fg-dim); font-size: .93rem; }
+
+  ul.tick { list-style: none; padding: 0; margin: 1rem 0 0; }
+  ul.tick li { position: relative; padding-block: .42rem; padding-inline-start: 1.6rem; color: var(--fg-dim); }
+  ul.tick li::before { content: '✓'; position: absolute; inset-inline-start: 0; color: var(--green); font-weight: 800; }
+
+  .side { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 1rem; }
+  .side-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
+  .side-box h3 { font-size: .9rem; color: var(--violet-lt); margin-bottom: .9rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tag {
+    font-size: .78rem; padding: .25rem .6rem; border-radius: 999px;
+    background: rgba(109, 75, 208, .16); border: 1px solid var(--line); color: var(--fg-dim);
+  }
+  .cta-box p { font-size: .89rem; margin-bottom: 1rem; }
+  .btn.full { width: 100%; justify-content: center; }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; }
+  .pg {
+    display: flex; flex-direction: column; gap: .25rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 1rem 1.2rem; text-decoration: none;
+  }
+  .pg:hover { border-color: var(--line-str); text-decoration: none; }
+  .pg.next { text-align: end; }
+  .pl { font-size: .8rem; color: var(--gold); font-weight: 700; }
+  .pt { font-size: .93rem; color: var(--fg); font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: 1fr; gap: 2rem; }
+    .side { position: static; }
+  }
+  @media (max-width: 600px) {
+    .pager { grid-template-columns: 1fr; }
+    .pg.next { text-align: start; }
+  }
+</style>

@@ -1,7 +1,6 @@
 ---
 /**
- * The 12-week curriculum in Persian. Week detail pages are English only,
- * so each card links to the English week and says so.
+ * The 12-week curriculum in Persian. Each card links to the Persian week page.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { SITE } from '../../../data/site';
@@ -23,7 +22,7 @@ const schema = {
     position: w.n,
     name: `${label(w.n)}: ${w.fa.title}`,
     description: w.fa.summary,
-    url: `${SITE.url}/curriculum/${w.slug}/`,
+    url: `${SITE.url}/fa/curriculum/${w.slug}/`,
   })),
 };
 const groups = [
@@ -70,7 +69,7 @@ const groups = [
           </div>
           <div class="grid g2">
             {g.weeks.map((w) => (
-              <a class="card wcard" href={`/curriculum/${w.slug}/`} hreflang="en">
+              <a class="card wcard" href={`/fa/curriculum/${w.slug}/`}>
                 <div class="wtop">
                   <span class="wnum">{label(w.n)}</span>
                   <span class="whrs">{w.fa.hours}</span>
@@ -82,7 +81,7 @@ const groups = [
                   {w.topics.slice(0, 5).map((t) => <span class="tag">{t}</span>)}
                 </div>
                 <div class="wship">🛠 خروجی: <b>{w.fa.ship}</b></div>
-                <div class="en-note">جزئیات این هفته (به انگلیسی) ←</div>
+                <div class="en-note">جزئیات این هفته ←</div>
               </a>
             ))}
           </div>

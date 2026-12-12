@@ -52,6 +52,7 @@ const breadcrumb = {
   seoTitle={`${label}: ${week.title} | AI Engineering Course`}
   description={week.metaDescription ?? week.summary}
   canonical={`/curriculum/${week.slug}`}
+  alternates={{ en: `/curriculum/${week.slug}/`, fa: `/fa/curriculum/${week.slug}/` }}
   schema={[schema, breadcrumb]}
 >
   <section class="pg-hero">

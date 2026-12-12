@@ -228,7 +228,7 @@ const ICON: Record<string, string> = {
         </div>
         <div class="weeks">
           {part.weeks.map((w) => (
-            <a class="wk" href={`/curriculum/${w.slug}/`} hreflang={fa ? 'en' : undefined}>
+            <a class="wk" href={`${fa ? '/fa' : ''}/curriculum/${w.slug}/`}>
               <span class="wk-n">{num(String(w.n).padStart(2, '0'))}</span>
               <span class="wk-main">
                 <span class="wk-t">{w.title}</span>
