@@ -37,6 +37,22 @@ const breadcrumb = {
     { '@type': 'ListItem', position: 3, name: `Domain ${d.domain}`, item: `${SITE.url}/certification/${entry.id}/` },
   ],
 };
+// Each domain guide is a study resource inside the certification prep course.
+const resource = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: `${CERT.code} Domain ${d.domain}: ${d.title}`,
+  description: metaDescription,
+  url: `${SITE.url}/certification/${entry.id}/`,
+  learningResourceType: 'Study guide',
+  educationalLevel: 'Advanced',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  author: { '@id': `${SITE.url}/#instructor` },
+  publisher: { '@id': `${SITE.url}/#org` },
+  isPartOf: { '@type': 'WebPage', url: `${SITE.url}/certification/` },
+  teaches: sections.map((h) => h.text),
+};
 ---
 
 <BaseLayout
@@ -45,7 +61,7 @@ const breadcrumb = {
   seoTitle={`${CERT.code} Domain ${d.domain}: ${d.title}`}
   description={metaDescription}
   canonical={`/certification/${entry.id}`}
-  schema={[breadcrumb]}
+  schema={[resource, breadcrumb]}
 >
   <section class="pg-hero">
     <div class="wrap">

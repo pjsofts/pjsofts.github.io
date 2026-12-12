@@ -14,7 +14,7 @@ readingTime: 11
 جواب، Prompt بهتر یا مدل بزرگ‌تر نیست. جواب یک **Harness** است: چند Agent تخصصی دور مدل که هر کدام کاری را پوشش می‌دهند که مدل به‌تنهایی قابل‌اعتماد انجام نمی‌دهد. و به نظرم مفیدترین بخش مقاله پایانش است، جایی که مدل جدیدی می‌آید و معلوم می‌شود نصف آن Harness دیگر لازم نیست.
 
 <figure style="max-width:480px;margin:2rem auto">
-  <img src="/articles/harness-design.gif" alt="انیمیشن خلاصه مقاله: دو نوع شکست، حلقه Generator و Evaluator، Planner، Sprint Contract، QA با Playwright، مقایسه Agent تنها با Harness، و Harness ساده‌شده" width="1080" height="1350" loading="lazy" />
+  <video src="/articles/harness-design.mp4" poster="/articles/harness-design-poster.jpg" aria-label="انیمیشن خلاصه مقاله: دو نوع شکست، حلقه Generator و Evaluator، Planner، Sprint Contract، QA با Playwright، مقایسه Agent تنها با Harness، و Harness ساده‌شده" width="1080" height="1350" autoplay loop muted playsinline preload="none" style="width:100%;height:auto"></video>
 </figure>
 
 این نوشته مقاله را به ترتیب مرور می‌کند و یادداشت‌های خودم را درباره این‌که هر بخش را چطور می‌سازم اضافه می‌کند. مقاله اصلی را هم بخوانید. این نوشته شرح آن است، نه جایگزینش.

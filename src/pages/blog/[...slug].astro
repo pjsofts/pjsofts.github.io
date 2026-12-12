@@ -5,6 +5,8 @@ import EmailSignup from '../../components/EmailSignup.astro';
 import { COURSE } from '../../data/course-resources';
 import { WEEKS, weekLabel } from '../../data/weeks';
 import { getCollection, getEntry, render } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -35,6 +37,10 @@ const related = all
   .slice(0, 3)
   .map(({ p }) => p);
 const week = post.data.week ? WEEKS.find((w) => w.n === post.data.week) : undefined;
+// A .webp twin of the hero image, if one sits next to it in public/.
+const webpPath = post.data.image?.replace(/\.(png|jpe?g)$/i, '.webp');
+const heroWebp =
+  webpPath && webpPath !== post.data.image && existsSync(join(process.cwd(), 'public', webpPath)) ? webpPath : undefined;
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -100,13 +106,18 @@ const breadcrumb = {
     {post.data.image && (
       <div class="wrap narrow">
         <figure class="hero-img">
-          <img
-            src={post.data.image}
-            alt={post.data.imageAlt ?? post.data.title}
-            width="1200"
-            height="627"
-            loading="eager"
-          />
+          {/* The PNG stays the share card (LinkedIn and X don't take WebP). */}
+          <picture>
+            {heroWebp && <source srcset={heroWebp} type="image/webp" />}
+            <img
+              src={post.data.image}
+              alt={post.data.imageAlt ?? post.data.title}
+              width="1200"
+              height="627"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
         </figure>
       </div>
     )}

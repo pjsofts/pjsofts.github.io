@@ -14,7 +14,7 @@ In March 2026 Anthropic published [**Harness design for long-running application
 The answer isn't a better prompt or a bigger model. It's a **harness**: a small set of specialized agents around the model, each covering something the model can't do reliably on its own. And the most useful part of the article is the ending, where a new model arrives and half that harness turns out to be unnecessary.
 
 <figure style="max-width:480px;margin:2rem auto">
-  <img src="/articles/harness-design.gif" alt="Animated explainer: the two failure modes, the generator and evaluator loop, the planner, sprint contracts, Playwright QA, solo vs. harness results, and the simplified harness" width="1080" height="1350" loading="lazy" />
+  <video src="/articles/harness-design.mp4" poster="/articles/harness-design-poster.jpg" aria-label="Animated explainer: the two failure modes, the generator and evaluator loop, the planner, sprint contracts, Playwright QA, solo vs. harness results, and the simplified harness" width="1080" height="1350" autoplay loop muted playsinline preload="none" style="width:100%;height:auto"></video>
 </figure>
 
 This post goes through the article in order and adds my notes on how I'd build each piece. Read the original too: this is commentary, not a replacement.

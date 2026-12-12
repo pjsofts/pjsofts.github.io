@@ -82,21 +82,28 @@ const skills = [
   { name: 'MongoDB', level: 4 }, { name: 'Kubernetes', level: 3 },
 ];
 
+// A ProfilePage whose subject is the site-wide Person (same @id as BaseLayout),
+// so search engines see one instructor entity, not two.
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.instructor.name,
-  url: `${SITE.url}/resume`,
-  sameAs: [SITE.instructor.linkedin, SITE.telegram.href],
-  image: `${SITE.url}/headshot.jpg`,
-  jobTitle: 'AI Engineer & Engineering Team Lead',
-  email: `mailto:${SITE.instructor.email}`,
-  description:
-    'Senior AI Engineer and engineering team lead with 10+ years shipping production systems: LLM agents, evals, fintech and distributed microservices.',
-  knowsAbout: ['AI Agents', 'Python', 'TypeScript', 'Node.js', 'React', 'Golang', 'Kubernetes', 'PostgreSQL', 'Machine Learning'],
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Iran University of Science and Technology' },
-  ],
+  '@type': 'ProfilePage',
+  url: `${SITE.url}/resume/`,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${SITE.url}/#instructor`,
+    name: SITE.instructor.name,
+    url: `${SITE.url}/resume/`,
+    sameAs: [SITE.instructor.linkedin, SITE.telegram.href],
+    image: `${SITE.url}/headshot.jpg`,
+    jobTitle: 'AI Engineer & Engineering Team Lead',
+    email: `mailto:${SITE.instructor.email}`,
+    description:
+      'Senior AI Engineer and engineering team lead with 10+ years shipping production systems: LLM agents, evals, fintech and distributed microservices.',
+    knowsAbout: ['AI Agents', 'Python', 'TypeScript', 'Node.js', 'React', 'Golang', 'Kubernetes', 'PostgreSQL', 'Machine Learning'],
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Iran University of Science and Technology' },
+    ],
+  },
 };
 ---
 

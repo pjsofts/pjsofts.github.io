@@ -33,13 +33,15 @@ const eventSchema = {
   eventStatus: 'https://schema.org/EventScheduled',
   isAccessibleForFree: true,
   location: { '@type': 'VirtualLocation', url: `${SITE.url}/webinar/${W.slug}` },
-  organizer: { '@type': 'Person', name: SITE.instructor.name, url: SITE.url },
-  performer: { '@type': 'Person', name: SITE.instructor.name },
+  image: `${SITE.url}/og/job-hunting-ai.png`,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${SITE.url}/webinar/${W.slug}/`, validFrom: '2026-11-01' },
+  organizer: { '@id': `${SITE.url}/#org` },
+  performer: { '@id': `${SITE.url}/#instructor` },
 };
 ---
 
 <BaseLayout
-  title={`${W.title} — Webinar Slides`}
+  title={`${W.title} — Free Webinar, Slides & Toolkit`}
   description={`Webinar by ${SITE.instructor.name}: resume and ATS, portfolios and GitHub, LinkedIn, and AI job search tools, with the Claude Code Job Tool Kit.`}
   canonical={`/webinar/${W.slug}`}
   image="/og/job-hunting-ai.png"

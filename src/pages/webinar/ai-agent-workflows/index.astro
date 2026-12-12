@@ -21,9 +21,10 @@ const eventSchema = {
   eventStatus: 'https://schema.org/EventScheduled',
   isAccessibleForFree: true,
   location: { '@type': 'VirtualLocation', url: `${SITE.url}/webinar/${WEBINAR.slug}` },
-  organizer: { '@type': 'Person', name: SITE.instructor.name, url: SITE.url },
-  performer: { '@type': 'Person', name: SITE.instructor.name },
-
+  image: `${SITE.url}/og/webinar--${WEBINAR.slug}.png`,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${SITE.url}/webinar/${WEBINAR.slug}/`, validFrom: '2026-10-01' },
+  organizer: { '@id': `${SITE.url}/#org` },
+  performer: { '@id': `${SITE.url}/#instructor` },
 };
 
 const marquee = MODULES.flatMap((m) => m.topics.map((t) => t.title));
