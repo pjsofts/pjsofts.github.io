@@ -14,7 +14,7 @@ const fa = lang === 'fa';
         <div class="fbrand">
           <Mark size={38} />
           <div>
-            <div class="fb-name">{SITE.name.toUpperCase()}</div>
+            <div class="fb-name">{SITE.name}</div>
             <div class="fb-sub">{fa ? 'ساخت AI Agent از صفر' : SITE.tagline}</div>
           </div>
         </div>
@@ -129,12 +129,12 @@ const fa = lang === 'fa';
   .ftr-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 2rem; }
   .fbrand { display: flex; align-items: center; gap: .7rem; margin-bottom: .9rem; }
   .fbrand img { border-radius: 9px; object-fit: cover; }
-  .fb-name { font-weight: 800; font-size: .8rem; letter-spacing: .17em; }
+  .fb-name { font-weight: 700; font-size: 1.05rem; letter-spacing: -.03em; }
   .fb-sub { font-size: .78rem; color: var(--fg-dimmer); }
   .fdesc { font-size: .88rem; color: var(--fg-dimmer); max-width: 34ch; margin: 0; }
   .ftr h4 { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--violet-lt); margin-bottom: .8rem; }
   .ftr-grid a { display: block; font-size: .88rem; color: var(--fg-dim); margin-bottom: .5rem; text-decoration: none; }
-  .ftr-grid a:hover { color: var(--gold); }
+  .ftr-grid a:hover { color: #ffaf8a; }
   .ftr-bot {
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem;
     border-top: 1px solid var(--line); margin-top: 2.4rem; padding-top: 1.3rem;
@@ -152,21 +152,21 @@ const fa = lang === 'fa';
      on a light ground: an empty strip at the end of the page. It continues the
      final CTA's ink band instead, with a gold hairline as the seam. */
   :global(html[data-theme='paper']) .ftr {
-    background: var(--ink);
-    border-top: 1px solid var(--gold);
+    background: #242621;
+    border-top: 0;
     margin-top: 0;
-    color: #a49dd0;
+    color: #b5b6aa;
   }
   :global(html[data-theme='paper']) .fb-name {
     color: #fff;
     font-family: var(--display);
-    letter-spacing: 0.12em;
+    letter-spacing: -0.03em;
   }
   :global(html[data-theme='paper']) .fb-sub,
   :global(html[data-theme='paper']) .fdesc,
   :global(html[data-theme='paper']) .fnote,
-  :global(html[data-theme='paper']) .ftr-bot { color: #8e87b8; }
-  :global(html[data-theme='paper']) .ftr h4 { color: var(--gold); font-family: var(--mono); }
-  :global(html[data-theme='paper']) .ftr-grid a { color: #c3bce8; }
-  :global(html[data-theme='paper']) .ftr-grid a:hover { color: var(--gold); }
+  :global(html[data-theme='paper']) .ftr-bot { color: #a3a497; }
+  :global(html[data-theme='paper']) .ftr h4 { color: #ff9a79; font-family: var(--mono); }
+  :global(html[data-theme='paper']) .ftr-grid a { color: #e2e4d8; }
+  :global(html[data-theme='paper']) .ftr-grid a:hover { color: #ffaf8a; }
 </style>

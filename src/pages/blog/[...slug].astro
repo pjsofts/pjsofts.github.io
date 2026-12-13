@@ -198,7 +198,7 @@ const breadcrumb = {
   .ptags { display: flex; flex-wrap: wrap; gap: .35rem; }
   .tag {
     font-size: .71rem; padding: .2rem .55rem; border-radius: 999px;
-    background: rgba(109, 75, 208, .18); border: 1px solid var(--line); color: var(--fg-dim);
+    background: rgba(189, 57, 37, .18); border: 1px solid var(--line); color: var(--fg-dim);
   }
 
   .hero-img {
@@ -225,7 +225,7 @@ const breadcrumb = {
 
   .post-cta {
     margin-top: 3.4rem; padding: 1.8rem;
-    background: linear-gradient(150deg, rgba(109, 75, 208, .22), rgba(109, 75, 208, .06));
+    background: linear-gradient(150deg, rgba(189, 57, 37, .22), rgba(189, 57, 37, .06));
     border: 1px solid var(--line-str); border-radius: var(--radius);
   }
   .post-cta h3 { color: var(--fg); margin-bottom: .4rem; }
@@ -253,7 +253,7 @@ const breadcrumb = {
   :global(html[data-theme='paper']) .pg-hero .crumbs a { color: var(--violet-deep); }
   :global(html[data-theme='paper']) .ptags .tag {
     background: transparent;
-    border: 1px solid rgba(109, 75, 208, 0.3);
+    border: 1px solid rgba(189, 57, 37, 0.3);
     color: var(--violet-deep);
     font-family: var(--mono);
     border-radius: 6px;
@@ -263,17 +263,20 @@ const breadcrumb = {
     border: 1px solid var(--rule);
     border-radius: var(--r);
   }
-  /* The table of contents stays ink: it is a panel, like a terminal, and the
-     contrast marks it as apparatus rather than prose. */
+  /* The table of contents is ruled like the homepage syllabus: a carbon rule
+     on top, a hairline below, red mono label, carbon links. */
   :global(html[data-theme='paper']) .toc {
-    background: var(--ink);
-    border: 1px solid var(--ink);
-    border-radius: var(--r-lg);
-    box-shadow: var(--lift-2);
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 0;
   }
-  :global(html[data-theme='paper']) .toc-h { color: var(--gold); font-family: var(--mono); }
-  :global(html[data-theme='paper']) .toc a { color: #c3bce8; }
-  :global(html[data-theme='paper']) .toc a:hover { color: var(--gold); }
+  :global(html[data-theme='paper']) .toc-h { color: var(--violet); font-family: var(--mono); }
+  :global(html[data-theme='paper']) .toc a { color: var(--ink); }
+  :global(html[data-theme='paper']) .toc a:hover { color: var(--violet); }
   :global(html[data-theme='paper']) .rel {
     background: var(--paper-2);
     border-top: 1px solid var(--rule);

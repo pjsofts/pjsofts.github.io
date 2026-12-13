@@ -19,14 +19,14 @@ const nav = home ? [
 const isActive = (href: string) => !href.includes('#') && href !== '/fa/' && path.startsWith(href);
 ---
 
-<header class:list={['site-header', { 'course-header': home }]}>
+<header class="site-header course-header">
   <div class="wrap hdr">
     <a href={fa ? '/fa/' : '/'} class="brand" aria-label={fa ? `${SITE.name}، صفحه اصلی` : `${SITE.name} — home`}>
       <Mark size={34} />
-      <span class="brand-txt">{home ? 'PJ AI Engineering' : 'PJ AI ENGINEERING'}</span>
+      <span class="brand-txt">PJ AI Engineering</span>
     </a>
 
-    {home && <a class="mobile-language" href={otherLang} hreflang={fa ? 'en' : 'fa'} lang={fa ? 'en' : 'fa'}>{fa ? 'English' : 'فارسی'}</a>}
+    {<a class="mobile-language" href={otherLang} hreflang={fa ? 'en' : 'fa'} lang={fa ? 'en' : 'fa'}>{fa ? 'English' : 'فارسی'}</a>}
     <input type="checkbox" id="nav-toggle" aria-controls="primary-nav" aria-label={fa ? 'منوی اصلی' : 'Main navigation'} />
     <label for="nav-toggle" class="burger" aria-label={fa ? 'باز و بسته کردن منو' : 'Toggle navigation'}>
       <span></span><span></span><span></span>
@@ -94,7 +94,7 @@ const isActive = (href: string) => !href.includes('#') && href !== '/fa/' && pat
      On the landing page the header is stationery, not chrome: paper, a hard
      ink rule under it, and the CTA as a violet pill. */
   :global(html[data-theme='paper']) .site-header {
-    background: rgba(245, 246, 243, 0.97);
+    background: rgba(250, 249, 245, 0.97);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);

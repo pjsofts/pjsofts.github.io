@@ -74,21 +74,20 @@ html[dir=rtl] h1, html[dir=rtl] p, html[dir=rtl] .lbl { font-family: "Vazirmatn"
 @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("file://${fonts}/jetbrains-mono.woff2"); }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-body { background: #f5f6f3; color: #1d2a44; font-family: Inter, sans-serif; padding: 62px 72px 0; position: relative; }
-body::after { content: ""; position: absolute; right: -120px; top: -140px; width: 520px; height: 520px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(246,214,74,.38), rgba(246,214,74,0) 70%); }
-.lbl { display: inline-block; background: #f6d64a; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em;
-  text-transform: uppercase; padding: 14px 18px; transform: rotate(-1.5deg); box-shadow: 0 8px 12px -8px rgba(29,42,68,.5); }
+body { background: #faf9f5; color: #22231f; font-family: Inter, sans-serif; padding: 62px 72px 0; position: relative; }
+.lbl { display: inline-flex; align-items: center; gap: 18px; color: #bd3925; font: 600 22px/1 "JetBrains Mono", monospace;
+  letter-spacing: .11em; text-transform: uppercase; }
+.lbl::before { content: ""; width: 46px; height: 3px; background: currentColor; flex: none; }
 .main { height: 404px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
-h1 { font: 700 ${headSize(title)}px/1.06 "Space Grotesk", sans-serif; letter-spacing: -.02em; max-width: 1040px;
+h1 { font: 650 ${headSize(title)}px/1.04 "Space Grotesk", sans-serif; letter-spacing: -.05em; max-width: 1040px;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-p { margin-top: 22px; font-size: 27px; line-height: 1.4; color: #4b5568; max-width: 980px;
+p { margin-top: 22px; font-size: 27px; line-height: 1.4; color: #595952; max-width: 980px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 104px; border-top: 2px solid rgba(29,42,68,.12);
+.foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 104px; border-top: 2px solid #22231f;
   display: flex; align-items: center; justify-content: space-between; font: 500 24px "JetBrains Mono", monospace; }
-.who { display: flex; align-items: center; gap: 18px; color: #a8231c; }
+.who { display: flex; align-items: center; gap: 18px; color: #22231f; }
 .who img { width: 46px; height: 46px; }
-.dom { color: #4b5568; }
+.dom { color: #595952; }
 </style></head><body>
 <span class="lbl">${esc(lbl)}</span>
 <div class="main"><h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div>
