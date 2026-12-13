@@ -1,7 +1,5 @@
 ---
-// The brand mark: the PJ emblem cropped from logo.png, without the wordmark,
-// so it stays readable at the 20–40px it is actually drawn at. The full lockup
-// (public/logo.png) is for places that show it large.
+// The same vector master is used for the site mark and browser icon.
 interface Props {
   size?: number;
   /** Kept for existing call sites; both variants draw the emblem tile. */
@@ -12,13 +10,12 @@ const { size = 40, class: cls = '' } = Astro.props;
 ---
 
 <img
-  src="/logo-mark.png"
+  src="/pj-mark.svg"
   width={size}
   height={size}
   alt=""
   aria-hidden="true"
   class={`mark ${cls}`}
-  style={`border-radius:${Math.round(size * 0.24)}px`}
 />
 
 <style>

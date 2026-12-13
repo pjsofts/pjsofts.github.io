@@ -65,7 +65,7 @@ function label(path, html) {
 const headSize = (t) => (t.length <= 34 ? 84 : t.length <= 56 ? 70 : t.length <= 80 ? 58 : t.length <= 110 ? 50 : 44);
 
 const fonts = join(ROOT, 'public', 'fonts');
-const logo = join(ROOT, 'public', 'logo-mark.png');
+const logo = join(ROOT, 'public', 'pj-mark.svg');
 const card = ({ lbl, title, sub, rtl }) => `<!doctype html><html${rtl ? ' lang="fa" dir="rtl"' : ''}><head><meta charset="utf-8"><style>
 @font-face { font-family: "Vazirmatn"; font-weight: 100 900; src: url("file://${fonts}/vazirmatn-arabic.woff2"); unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
 html[dir=rtl] h1, html[dir=rtl] p, html[dir=rtl] .lbl { font-family: "Vazirmatn", "Space Grotesk", sans-serif !important; letter-spacing: 0 !important; line-height: 1.5 !important; }
@@ -87,7 +87,7 @@ p { margin-top: 22px; font-size: 27px; line-height: 1.4; color: #4b5568; max-wid
 .foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 104px; border-top: 2px solid rgba(29,42,68,.12);
   display: flex; align-items: center; justify-content: space-between; font: 500 24px "JetBrains Mono", monospace; }
 .who { display: flex; align-items: center; gap: 18px; color: #a8231c; }
-.who img { width: 46px; height: 46px; border-radius: 9px; }
+.who img { width: 46px; height: 46px; }
 .dom { color: #4b5568; }
 </style></head><body>
 <span class="lbl">${esc(lbl)}</span>

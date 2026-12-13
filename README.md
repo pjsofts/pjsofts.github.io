@@ -61,7 +61,7 @@ src/
   pages/            # routes
   styles/global.css # design system (matches the PDF handouts)
 public/
-  logo.jpg          # favicon + brand mark
+  pj-mark.svg       # site mark and scalable favicon
   og-default.png    # social share card
 ```
 
@@ -100,5 +100,4 @@ the curriculum index, and that week's detail page at once.
 ## Things you may want to change
 
 - `src/data/site.ts` — contact email and CTA target
-- `public/logo.jpg` — currently the course mark; swap for a headshot if you want
-  a personal photo on `/resume`
+- `public/pj-mark.svg` — the PJ monogram used in navigation, browser tabs, and share cards
