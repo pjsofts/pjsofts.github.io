@@ -15,25 +15,25 @@
 
 :root {
   /* --- the paper ground ------------------------------------ */
-  --paper: #f5f6f3;        /* the page: whitewashed brick */
-  --paper-2: #e6e9e8;      /* a band: the steel pinboard */
-  --paper-3: #d5dad9;      /* rules, hairlines, quiet fills */
+  --paper: #faf9f5;        /* the page: the printed sheet */
+  --paper-2: #eeede6;      /* a band */
+  --paper-3: #cccac0;      /* rules, hairlines, quiet fills */
 
   /* --- the ink -------------------------------------------- */
-  --ink: #1d2a44;          /* text, and the terminal panels: denim navy */
-  --ink-2: #2a3a5c;
-  --ink-soft: #4b5568;     /* secondary text on paper */
+  --ink: #22231f;          /* text, and the terminal panels: carbon */
+  --ink-2: #30362e;
+  --ink-soft: #595952;     /* secondary text on paper */
 
   /* --- the two brand colours, as fills --------------------- */
-  --violet: #d42f26;        /* the primary colour: the red chair (name kept so every page follows) */
-  --violet-deep: #a8231c;
-  --violet-wash: #fbe6e4;
-  --gold: #f6d64a;          /* sticky-note yellow */
-  --gold-deep: #8a5a26;     /* honey wood, dark enough for text */
-  --gold-wash: #fdf3c4;
+  --violet: #bd3925;        /* the primary colour: print red (name kept so every page follows) */
+  --violet-deep: #972b19;
+  --violet-wash: #f8e6d9;
+  --gold: #f1a182;          /* the warm highlight on dark panels */
+  --gold-deep: #8a4a26;     /* dark enough for text */
+  --gold-wash: #f9e8cc;
 
   /* one more, for terminals only: the green a prompt goes when it works */
-  --term-green: #7ddca4;
+  --term-green: #a6dcb1;
 
   --display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -46,13 +46,13 @@
    * handout: thin ink rules, small radii, and elevation you can feel rather
    * than see. The colour does the talking; the geometry stays quiet.
    */
-  --rule: rgba(29, 42, 68, 0.12);
-  --rule-strong: rgba(29, 42, 68, 0.24);
-  --r: 10px;            /* the one corner radius */
-  --r-lg: 14px;
-  --lift: 0 1px 2px rgba(29, 42, 68, 0.08);
-  --lift-2: 0 2px 4px rgba(29, 42, 68, 0.05), 0 14px 26px -16px rgba(29, 42, 68, 0.4);
-  --lift-hover: 0 3px 6px rgba(29, 42, 68, 0.07), 0 22px 40px -20px rgba(29, 42, 68, 0.45);
+  --rule: #cccac0;
+  --rule-strong: #9c9b92;
+  --r: 4px;             /* the one corner radius */
+  --r-lg: 8px;
+  --lift: none;
+  --lift-2: none;
+  --lift-hover: none;
 }
 
 /* ---------- the paper theme ------------------------------- */
@@ -172,7 +172,7 @@ html[data-theme="paper"] .b-plain:hover {
   border-color: var(--violet);
 }
 .k-gold { background: var(--gold-wash); border-color: rgba(201, 163, 56, 0.32); }
-.k-violet { background: var(--violet-wash); border-color: rgba(109, 75, 208, 0.28); }
+.k-violet { background: var(--violet-wash); border-color: rgba(189, 57, 37, 0.28); }
 .k-flat { box-shadow: none; }
 .k-flat:hover { transform: none; box-shadow: none; }
 
@@ -188,7 +188,7 @@ html[data-theme="paper"] .b-plain:hover {
   font-family: var(--mono);
   font-size: 0.84rem;
   line-height: 1.65;
-  color: #d9d3f5;
+  color: #e2e4d8;
 }
 .term-bar {
   display: flex;
@@ -200,7 +200,7 @@ html[data-theme="paper"] .b-plain:hover {
 }
 .term-bar i {
   width: 11px; height: 11px; border-radius: 50%;
-  background: #3b3566; display: block;
+  background: #585c51; display: block;
 }
 .term-bar i:first-child { background: var(--gold); }
 .term-bar span {
@@ -208,14 +208,14 @@ html[data-theme="paper"] .b-plain:hover {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6f68a3;
+  color: #7d7f73;
 }
 .term-body { padding: 1rem 1.15rem 1.2rem; }
 .term-body .l { display: block; white-space: pre-wrap; }
 .term .u { color: var(--gold); }
 .term .g { color: var(--term-green); }
-.term .v { color: #b49bff; }
-.term .d { color: #6f68a3; }
+.term .v { color: #f1a182; }
+.term .d { color: #7d7f73; }
 
 /* ---------- the gold band --------------------------------- */
 /* A keyword rail, set like a spec sheet: mono, small, on the ink ground the
@@ -236,7 +236,7 @@ html[data-theme="paper"] .b-plain:hover {
   font-weight: 500;
   font-size: 0.78rem;
   letter-spacing: 0.18em;
-  color: #c3bce8;
+  color: #e2e4d8;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -255,12 +255,12 @@ html[data-theme="paper"] .b-plain:hover {
  */
 html[data-theme="paper"] section { padding: 5.5rem 0; }
 html[data-theme="paper"] .s-paper2 { background: var(--paper-2); }
-html[data-theme="paper"] .s-ink { background: var(--ink); color: #d9d3f5; }
+html[data-theme="paper"] .s-ink { background: var(--ink); color: #e2e4d8; }
 html[data-theme="paper"] .s-ink h1,
 html[data-theme="paper"] .s-ink h2,
 html[data-theme="paper"] .s-ink h3,
 html[data-theme="paper"] .s-ink h4 { color: #fff; }
-html[data-theme="paper"] .s-ink p { color: #a49dd0; }
+html[data-theme="paper"] .s-ink p { color: #b5b6aa; }
 html[data-theme="paper"] .s-ink strong { color: #fff; }
 html[data-theme="paper"] .s-ink .lbl {
   border-color: var(--gold);
@@ -414,7 +414,7 @@ html[data-theme="paper"] .pill-gold { background: var(--gold); color: var(--ink)
 html[data-theme="paper"] .pill-violet {
   background: var(--violet-wash);
   color: var(--violet-deep);
-  border: 1px solid rgba(109, 75, 208, 0.28);
+  border: 1px solid rgba(189, 57, 37, 0.28);
 }
 html[data-theme="paper"] .pill-plain {
   background: transparent;
@@ -425,7 +425,7 @@ html[data-theme="paper"] .pill-plain {
 /* ---------- callouts -------------------------------------- */
 html[data-theme="paper"] .callout {
   background: var(--violet-wash);
-  border: 1px solid rgba(109, 75, 208, 0.28);
+  border: 1px solid rgba(189, 57, 37, 0.28);
   border-left: 3px solid var(--violet);
   border-radius: var(--r);
 }
@@ -444,7 +444,7 @@ html[data-theme="paper"] .prose strong { color: var(--ink); }
 /* Inline code: a tinted chip, not a dark box. */
 html[data-theme="paper"] code {
   background: var(--violet-wash);
-  border: 1px solid rgba(109, 75, 208, 0.2);
+  border: 1px solid rgba(189, 57, 37, 0.2);
   color: var(--violet-deep);
   border-radius: 5px;
 }
@@ -457,7 +457,7 @@ html[data-theme="paper"] pre {
   border: 1px solid var(--ink);
   border-radius: var(--r-lg);
   box-shadow: var(--lift-2);
-  color: #d9d3f5;
+  color: #e2e4d8;
 }
 html[data-theme="paper"] pre code { color: inherit; background: none; border: 0; }
 
@@ -504,7 +504,7 @@ html[data-theme="paper"] .tg a:not(.btn) { color: var(--gold-deep); }
 /* Panels built from translucent violet read as mauve sludge on sand. */
 html[data-theme="paper"] .tg {
   background: var(--violet-wash);
-  border: 1px solid rgba(109, 75, 208, 0.28);
+  border: 1px solid rgba(189, 57, 37, 0.28);
   border-radius: var(--r);
 }
 
@@ -523,7 +523,7 @@ html[data-theme="paper"] .job-logo.ph {
    violet meant for a dark ground. */
 html[data-theme="paper"] .note {
   background: var(--violet-wash);
-  border: 1px solid rgba(109, 75, 208, 0.28);
+  border: 1px solid rgba(189, 57, 37, 0.28);
   border-left: 3px solid var(--violet);
   border-radius: var(--r);
   color: var(--ink-soft);
@@ -531,78 +531,137 @@ html[data-theme="paper"] .note {
 
 
 /* ============================================================
-   The studio
+   The printed sheet
    ============================================================
-   The theme is taken from the workplace: a whitewashed brick wall, a steel
-   pinboard covered in prints and sticky notes, denim poufs, a red chair, and a
-   honey wood floor in low sunlight. Colours come from the objects, not the warm
-   light, so the page keeps the room's feeling without turning cream. */
+   The homepage (course-home.css) sets the look: a warm printed sheet, carbon
+   type, one print red, thin rules instead of shadows, and small square
+   corners. Dark panels are the lab console. Every other page takes the same
+   surface from the primitives below, so nothing floats, tilts or glows. */
 
-/* Whitewashed brick behind the page heroes: thin mortar lines, offset rows. */
+/* Headlines: tight, heavy, carbon. */
+html[data-theme="paper"] :is(h1, h2) { font-weight: 650; letter-spacing: -0.05em; }
+html[data-theme="paper"] h3 { font-weight: 600; letter-spacing: -0.03em; }
+html[data-theme="paper"] .pg-hero h1 { letter-spacing: -0.06em; line-height: 1; }
+
+/* Page heroes: the sheet itself, closed by a carbon rule like the homepage facts row. */
 html[data-theme="paper"] .hero,
 html[data-theme="paper"] .pg-hero {
-  background-color: var(--paper) !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='68'%3E%3Cg stroke='%231d2a44' stroke-opacity='.06' fill='none'%3E%3Cpath d='M0 .5H96M0 34.5H96M.5 0V34M48.5 34V68'/%3E%3C/g%3E%3C/svg%3E") !important;
-  background-size: 96px 68px !important;
+  background: var(--paper) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--rule);
 }
-/* A band of low sun across the bottom of the landing hero. */
-html[data-theme="paper"] .hero::after {
-  content: "";
-  position: absolute;
-  left: -10%; right: -10%; bottom: -40px;
-  height: 160px;
-  background: linear-gradient(100deg, transparent 10%, rgba(196, 133, 63, 0.13) 35%, rgba(246, 214, 74, 0.1) 50%, transparent 75%);
-  transform: skewY(-4deg);
-  pointer-events: none;
-}
-/* The label above a hero headline is a sticky note. */
+html[data-theme="paper"] .hero::after { display: none; }
+
+/* Labels are overlines: red mono caps after a short rule. */
+html[data-theme="paper"] .eyebrow,
+html[data-theme="paper"] .lbl,
+html[data-theme="paper"] .lbl:not(.lbl-gold),
 html[data-theme="paper"] .hero .lbl-gold,
 html[data-theme="paper"] .pg-hero .pill-gold {
   display: inline-flex;
-  padding: 0.45rem 0.8rem;
-  border-radius: 2px;
-  background: var(--gold);
-  color: var(--ink);
-  box-shadow: 0 6px 10px -6px rgba(29, 42, 68, 0.45);
-  transform: rotate(-1.5deg);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--violet);
 }
-html[data-theme="paper"] .hero .lbl-gold::before { display: none; }
-
-/* The roadmap is the pinboard: brushed steel, every week a print with a red pin. */
-html[data-theme="paper"] #curriculum {
-  background-color: var(--paper-2);
-  background-image: radial-gradient(rgba(29, 42, 68, 0.07) 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-html[data-theme="paper"] .wk,
-html[data-theme="paper"] .wcard {
-  position: relative;
-  overflow: visible;
-  border-left: 1px solid var(--rule) !important;
-  border-radius: 3px !important;
-  box-shadow: 0 1px 2px rgba(29, 42, 68, 0.08), 0 10px 18px -12px rgba(29, 42, 68, 0.35) !important;
-}
-html[data-theme="paper"] .wk::before,
-html[data-theme="paper"] .wcard::before {
+html[data-theme="paper"] :is(.eyebrow, .lbl, .hero .lbl-gold, .pg-hero .pill-gold)::before {
   content: "";
-  position: absolute;
-  top: -6px; left: 50%;
-  width: 12px; height: 12px;
-  margin-left: -6px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ff6a5c, var(--violet) 55%, #8f1a14);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  display: block;
+  width: 1.9rem;
+  height: 2px;
+  background: currentColor;
+  flex: none;
 }
-html[data-theme="paper"] .wk:nth-child(3n + 2) { transform: rotate(0.35deg); }
-html[data-theme="paper"] .wk:nth-child(3n) { transform: rotate(-0.3deg); }
-html[data-theme="paper"] .wk:hover { transform: translateY(-2px) rotate(0); border-left-color: var(--rule) !important; }
+html[data-theme="paper"] .lbl-ink { color: var(--ink); }
 
-/* Section labels in honey wood; the week numbers in chair red. */
-html[data-theme="paper"] .eyebrow,
-html[data-theme="paper"] .lbl:not(.lbl-gold) { color: var(--gold-deep); }
-html[data-theme="paper"] .lbl:not(.lbl-gold)::before,
-html[data-theme="paper"] .eyebrow::before { background: #c4853f; }
+/* Buttons: flat, 5px corners, no lift. */
+html[data-theme="paper"] :is(.btn, .b) {
+  border-radius: 5px;
+  box-shadow: none !important;
+  transform: none !important;
+  min-height: 48px;
+  justify-content: center;
+}
+html[data-theme="paper"] :is(.btn-primary, .b-primary) { background: var(--violet); color: #fff; border-color: transparent; }
+html[data-theme="paper"] :is(.btn-primary, .b-primary):hover { background: var(--violet-deep); color: #fff; }
+html[data-theme="paper"] :is(.btn-ghost, .b-plain) { background: transparent; border: 1px solid var(--rule-strong); color: var(--ink); }
+html[data-theme="paper"] :is(.btn-ghost, .b-plain):hover { background: #fff; border-color: var(--ink); color: var(--ink); }
+html[data-theme="paper"] .b-ink { background: var(--ink); color: #fff; }
+html[data-theme="paper"] .b-ink:hover { background: #474941; color: #fff; }
+
+/* Cards: a ruled box on the sheet, not a floating tile. */
+html[data-theme="paper"] :is(.card, .k, .wk, .wcard) {
+  background: #fdfcf8;
+  border: 1px solid var(--rule) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: hidden;
+}
+html[data-theme="paper"] :is(.card, .k, .wk, .wcard):hover { border-color: var(--ink) !important; }
+html[data-theme="paper"] :is(.wk, .wcard)::before { display: none; }
+html[data-theme="paper"] .k-flat:hover { border-color: var(--rule) !important; }
 html[data-theme="paper"] .wk-n { color: var(--violet); }
+html[data-theme="paper"] #curriculum { background: var(--paper); background-image: none; }
+
+/* Pills: square tags, quiet. */
+html[data-theme="paper"] .pill { border-radius: 3px; letter-spacing: 0.08em; }
+html[data-theme="paper"] .pill-gold { background: var(--gold-wash); color: var(--ink); }
+html[data-theme="paper"] .pill-violet { background: var(--violet-wash); color: var(--violet-deep); border: 1px solid #dec6b6; }
+
+/* Callouts and notes: the enrollment band's peach. */
+html[data-theme="paper"] :is(.callout, .note, .tg) {
+  background: var(--violet-wash);
+  border: 1px solid #dec6b6;
+  border-inline-start: 3px solid var(--violet);
+  border-radius: 3px;
+}
+
+/* Code: inline is a pale chip, blocks are the lab console. */
+html[data-theme="paper"] code { background: #f1efe7; border: 1px solid #e0ddd2; color: var(--violet-deep); border-radius: 3px; }
+html[data-theme="paper"] pre {
+  background: #171a17 !important;
+  border: 1px solid #585c51;
+  border-radius: 8px;
+  box-shadow: none;
+  color: #dce3d6;
+}
+html[data-theme="paper"] pre code { color: inherit; background: none; border: 0; }
+html[data-theme="paper"] blockquote { border-inline-start: 3px solid var(--violet); }
+
+/* Tables and rules: ruled like the syllabus. */
+html[data-theme="paper"] th { background: transparent; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+html[data-theme="paper"] td { border-bottom: 1px solid var(--rule); }
+html[data-theme="paper"] .prose img { border-radius: 3px; }
+
+/* Dark sections: the starter-lab band. */
+html[data-theme="paper"] .s-ink { background: #242621; color: #d3d4c9; }
+html[data-theme="paper"] .s-ink p { color: #d3d4c9; }
+html[data-theme="paper"] .s-ink :is(h1, h2, h3, h4, strong) { color: #faf9f2; }
+html[data-theme="paper"] .s-ink :is(.lbl, .eyebrow) { color: #ff9a79; }
+html[data-theme="paper"] .term { background: #171a17; border: 1px solid #585c51; border-radius: 8px; box-shadow: none; }
+html[data-theme="paper"] .term-bar { background: #30362e; border-bottom: 1px solid #44493f; }
+
+html[data-theme="paper"] ::selection { background: var(--violet-wash); color: var(--ink); }
+html[data-theme="paper"] .skip { background: var(--ink); color: #fff; }
+
+/* The page column matches the homepage and header: 75rem, generous gutters.
+   :where keeps this at plain .wrap strength, so a page's own narrower wrap wins. */
+:where(html[data-theme="paper"]) .wrap {
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  max-width: calc(75rem + 2 * clamp(1.25rem, 4vw, 4rem));
+}
+:where(html[data-theme="paper"]) .narrow { max-width: calc(720px + 2 * clamp(1.25rem, 4vw, 4rem)); }
 
 /* ---------- Persian (right-to-left) -----------------------
    Vazirmatn carries the Arabic script; Latin words fall through to the
